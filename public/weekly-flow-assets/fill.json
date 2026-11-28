@@ -3,11 +3,11 @@
   "elements": [
     {
       "id": "RECON",
-      "name": "材料扫描",
+      "name": "扫描原始材料",
       "type": "model",
       "color": "#245C69",
       "x": 60,
-      "y": 156,
+      "y": 154,
       "select": false,
       "locked": false,
       "pendant": {
@@ -17,7 +17,7 @@
             "id": "RECON",
             "model": {
               "module": "sys",
-              "modelTitle": "材料扫描",
+              "modelTitle": "扫描原始材料",
               "name": "RECON",
               "id": "RECON",
               "pk": [],
@@ -28,7 +28,7 @@
               "modelId": "RECON",
               "isCollapse": false,
               "x": 60,
-              "y": 156
+              "y": 154
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -37,7 +37,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "题面、附件与当前版本",
+            "description": "料源、放行单及现场记录",
             "references": [
               "INIT",
               "RECON"
@@ -47,12 +47,57 @@
       }
     },
     {
-      "id": "SOLVE",
-      "name": "基于证据求解",
+      "id": "CHECKS",
+      "name": "提取并核验必查项",
       "type": "model",
       "color": "#245C69",
       "x": 324,
-      "y": 156,
+      "y": 154,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "CHECKS",
+            "model": {
+              "module": "sys",
+              "modelTitle": "提取并核验必查项",
+              "name": "CHECKS",
+              "id": "CHECKS",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "CHECKS",
+              "modelId": "CHECKS",
+              "isCollapse": false,
+              "x": 324,
+              "y": 154
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "分检测点记录适用性",
+            "references": [
+              "CHECKS",
+              "CHECK_STATUS"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "SOLVE",
+      "name": "按必查项形成意见",
+      "type": "model",
+      "color": "#245C69",
+      "x": 588,
+      "y": 154,
       "select": false,
       "locked": false,
       "pendant": {
@@ -62,7 +107,7 @@
             "id": "SOLVE",
             "model": {
               "module": "sys",
-              "modelTitle": "基于证据求解",
+              "modelTitle": "按必查项形成意见",
               "name": "SOLVE",
               "id": "SOLVE",
               "pk": [],
@@ -72,52 +117,8 @@
               "id": "SOLVE",
               "modelId": "SOLVE",
               "isCollapse": false,
-              "x": 324,
-              "y": 156
-            },
-            "fields": [],
-            "familyId": "ple.weekly",
-            "thirdParty": false,
-            "size": {
-              "width": 208,
-              "height": 70
-            },
-            "description": "提出结论并标注出处",
-            "references": [
-              "SOLVE"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "PHYSICS",
-      "name": "物理复算",
-      "type": "model",
-      "color": "#245C69",
-      "x": 588,
-      "y": 156,
-      "select": false,
-      "locked": false,
-      "pendant": {
-        "data": {
-          "type": "model",
-          "detail": {
-            "id": "PHYSICS",
-            "model": {
-              "module": "sys",
-              "modelTitle": "物理复算",
-              "name": "PHYSICS",
-              "id": "PHYSICS",
-              "pk": [],
-              "fields": []
-            },
-            "component": {
-              "id": "PHYSICS",
-              "modelId": "PHYSICS",
-              "isCollapse": false,
               "x": 588,
-              "y": 156
+              "y": 154
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -126,8 +127,9 @@
               "width": 208,
               "height": 70
             },
-            "description": "本轮无复算项",
+            "description": "逐点记录判据、依据与处置",
             "references": [
+              "SOLVE",
               "PHYSICS"
             ]
           }
@@ -140,7 +142,7 @@
       "type": "model",
       "color": "#245C69",
       "x": 852,
-      "y": 156,
+      "y": 154,
       "select": false,
       "locked": false,
       "pendant": {
@@ -161,7 +163,7 @@
               "modelId": "AUDIT_1",
               "isCollapse": false,
               "x": 852,
-              "y": 156
+              "y": 154
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -170,7 +172,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "堆料与试验报告是否同源",
+            "description": "核对填料和试验报告料源",
             "references": [
               "AUDIT_1"
             ]
@@ -180,11 +182,11 @@
     },
     {
       "id": "AUDIT_2",
-      "name": "覆盖与归因审计",
+      "name": "逐项核查覆盖与归因",
       "type": "model",
       "color": "#245C69",
       "x": 1116,
-      "y": 156,
+      "y": 154,
       "select": false,
       "locked": false,
       "pendant": {
@@ -194,7 +196,7 @@
             "id": "AUDIT_2",
             "model": {
               "module": "sys",
-              "modelTitle": "覆盖与归因审计",
+              "modelTitle": "逐项核查覆盖与归因",
               "name": "AUDIT_2",
               "id": "AUDIT_2",
               "pk": [],
@@ -205,7 +207,7 @@
               "modelId": "AUDIT_2",
               "isCollapse": false,
               "x": 1116,
-              "y": 156
+              "y": 154
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -214,7 +216,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "核查 RFI 079 批准条件",
+            "description": "检测点、批准条件与漏项",
             "references": [
               "AUDIT_2"
             ]
@@ -224,11 +226,11 @@
     },
     {
       "id": "GATE",
-      "name": "证据门禁",
+      "name": "证据门禁与裁决",
       "type": "model",
       "color": "#5B578E",
       "x": 1116,
-      "y": 344,
+      "y": 340,
       "select": false,
       "locked": false,
       "pendant": {
@@ -238,7 +240,7 @@
             "id": "GATE",
             "model": {
               "module": "sys",
-              "modelTitle": "证据门禁",
+              "modelTitle": "证据门禁与裁决",
               "name": "GATE",
               "id": "GATE",
               "pk": [],
@@ -249,7 +251,7 @@
               "modelId": "GATE",
               "isCollapse": false,
               "x": 1116,
-              "y": 344
+              "y": 340
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -258,44 +260,43 @@
               "width": 208,
               "height": 70
             },
-            "description": "至多返修 1 轮",
+            "description": "通过、待核或按必查项回修",
             "references": [
               "GATE",
-              "ROUTE",
-              "REPAIR_SCOPE"
+              "ROUTE"
             ]
           }
         }
       }
     },
     {
-      "id": "SNAPSHOT",
-      "name": "修订前快照",
+      "id": "REVISE",
+      "name": "按问题条目回修",
       "type": "model",
       "color": "#936019",
       "x": 852,
-      "y": 344,
+      "y": 340,
       "select": false,
       "locked": false,
       "pendant": {
         "data": {
           "type": "model",
           "detail": {
-            "id": "SNAPSHOT",
+            "id": "REVISE",
             "model": {
               "module": "sys",
-              "modelTitle": "修订前快照",
-              "name": "SNAPSHOT",
-              "id": "SNAPSHOT",
+              "modelTitle": "按问题条目回修",
+              "name": "REVISE",
+              "id": "REVISE",
               "pk": [],
               "fields": []
             },
             "component": {
-              "id": "SNAPSHOT",
-              "modelId": "SNAPSHOT",
+              "id": "REVISE",
+              "modelId": "REVISE",
               "isCollapse": false,
               "x": 852,
-              "y": 344
+              "y": 340
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -304,142 +305,10 @@
               "width": 208,
               "height": 70
             },
-            "description": "锁定本轮目标结论",
+            "description": "携带条目 ID 和审计缺口",
             "references": [
-              "SNAPSHOT"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "LOOKUP",
-      "name": "定向补证",
-      "type": "model",
-      "color": "#936019",
-      "x": 588,
-      "y": 344,
-      "select": false,
-      "locked": false,
-      "pendant": {
-        "data": {
-          "type": "model",
-          "detail": {
-            "id": "LOOKUP",
-            "model": {
-              "module": "sys",
-              "modelTitle": "定向补证",
-              "name": "LOOKUP",
-              "id": "LOOKUP",
-              "pk": [],
-              "fields": []
-            },
-            "component": {
-              "id": "LOOKUP",
-              "modelId": "LOOKUP",
-              "isCollapse": false,
-              "x": 588,
-              "y": 344
-            },
-            "fields": [],
-            "familyId": "ple.weekly",
-            "thirdParty": false,
-            "size": {
-              "width": 208,
-              "height": 70
-            },
-            "description": "查找目标条款或原始记录",
-            "references": [
-              "LOOKUP"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "REPAIR",
-      "name": "局部修订",
-      "type": "model",
-      "color": "#936019",
-      "x": 324,
-      "y": 344,
-      "select": false,
-      "locked": false,
-      "pendant": {
-        "data": {
-          "type": "model",
-          "detail": {
-            "id": "REPAIR",
-            "model": {
-              "module": "sys",
-              "modelTitle": "局部修订",
-              "name": "REPAIR",
-              "id": "REPAIR",
-              "pk": [],
-              "fields": []
-            },
-            "component": {
-              "id": "REPAIR",
-              "modelId": "REPAIR",
-              "isCollapse": false,
-              "x": 324,
-              "y": 344
-            },
-            "fields": [],
-            "familyId": "ple.weekly",
-            "thirdParty": false,
-            "size": {
-              "width": 208,
-              "height": 70
-            },
-            "description": "Solver 仅修订目标结论",
-            "references": [
-              "REPAIR"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "COMPARE",
-      "name": "修订保留检查",
-      "type": "model",
-      "color": "#936019",
-      "x": 60,
-      "y": 344,
-      "select": false,
-      "locked": false,
-      "pendant": {
-        "data": {
-          "type": "model",
-          "detail": {
-            "id": "COMPARE",
-            "model": {
-              "module": "sys",
-              "modelTitle": "修订保留检查",
-              "name": "COMPARE",
-              "id": "COMPARE",
-              "pk": [],
-              "fields": []
-            },
-            "component": {
-              "id": "COMPARE",
-              "modelId": "COMPARE",
-              "isCollapse": false,
-              "x": 60,
-              "y": 344
-            },
-            "fields": [],
-            "familyId": "ple.weekly",
-            "thirdParty": false,
-            "size": {
-              "width": 208,
-              "height": 70
-            },
-            "description": "比对非目标结论是否保留",
-            "references": [
-              "COMPARE_MODE",
-              "COMPARE"
+              "REPAIR_SCOPE",
+              "SOLVE"
             ]
           }
         }
@@ -447,11 +316,11 @@
     },
     {
       "id": "HOLD",
-      "name": "生成待核意见",
+      "name": "保留待核与开放项",
       "type": "model",
       "color": "#5B578E",
-      "x": 1116,
-      "y": 530,
+      "x": 588,
+      "y": 340,
       "select": false,
       "locked": false,
       "pendant": {
@@ -461,7 +330,7 @@
             "id": "HOLD",
             "model": {
               "module": "sys",
-              "modelTitle": "生成待核意见",
+              "modelTitle": "保留待核与开放项",
               "name": "HOLD",
               "id": "HOLD",
               "pk": [],
@@ -471,8 +340,8 @@
               "id": "HOLD",
               "modelId": "HOLD",
               "isCollapse": false,
-              "x": 1116,
-              "y": 530
+              "x": 588,
+              "y": 340
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -481,7 +350,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "保留开放项与证据缺口",
+            "description": "缺同料源试验时保留限制",
             "references": [
               "HOLD"
             ]
@@ -491,11 +360,11 @@
     },
     {
       "id": "EXPORT",
-      "name": "填入验收模板",
+      "name": "导出 Word 审查意见",
       "type": "model",
       "color": "#327354",
-      "x": 852,
-      "y": 530,
+      "x": 324,
+      "y": 340,
       "select": false,
       "locked": false,
       "pendant": {
@@ -505,7 +374,7 @@
             "id": "EXPORT",
             "model": {
               "module": "sys",
-              "modelTitle": "填入验收模板",
+              "modelTitle": "导出 Word 审查意见",
               "name": "EXPORT",
               "id": "EXPORT",
               "pk": [],
@@ -515,8 +384,8 @@
               "id": "EXPORT",
               "modelId": "EXPORT",
               "isCollapse": false,
-              "x": 852,
-              "y": 530
+              "x": 324,
+              "y": 340
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -525,12 +394,10 @@
               "width": 208,
               "height": 70
             },
-            "description": "按配置核查原文保留",
+            "description": "记录逐项处置及原始出处",
             "references": [
               "SELECT_DELIVERY",
-              "EXPORT",
-              "WORD_MODE",
-              "WORD_RETENTION"
+              "EXPORT"
             ]
           }
         }
@@ -538,11 +405,11 @@
     },
     {
       "id": "VERIFY",
-      "name": "产物回读",
+      "name": "回读 Word",
       "type": "model",
       "color": "#327354",
-      "x": 588,
-      "y": 530,
+      "x": 60,
+      "y": 340,
       "select": false,
       "locked": false,
       "pendant": {
@@ -552,7 +419,7 @@
             "id": "VERIFY",
             "model": {
               "module": "sys",
-              "modelTitle": "产物回读",
+              "modelTitle": "回读 Word",
               "name": "VERIFY",
               "id": "VERIFY",
               "pk": [],
@@ -562,8 +429,8 @@
               "id": "VERIFY",
               "modelId": "VERIFY",
               "isCollapse": false,
-              "x": 588,
-              "y": 530
+              "x": 60,
+              "y": 340
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -572,53 +439,9 @@
               "width": 208,
               "height": 70
             },
-            "description": "重新打开、核查交付要求",
+            "description": "检查实际交付件与格式",
             "references": [
-              "READ_BACK"
-            ]
-          }
-        }
-      }
-    },
-    {
-      "id": "FINAL_GATE",
-      "name": "交付门禁",
-      "type": "model",
-      "color": "#5B578E",
-      "x": 324,
-      "y": 530,
-      "select": false,
-      "locked": false,
-      "pendant": {
-        "data": {
-          "type": "model",
-          "detail": {
-            "id": "FINAL_GATE",
-            "model": {
-              "module": "sys",
-              "modelTitle": "交付门禁",
-              "name": "FINAL_GATE",
-              "id": "FINAL_GATE",
-              "pk": [],
-              "fields": []
-            },
-            "component": {
-              "id": "FINAL_GATE",
-              "modelId": "FINAL_GATE",
-              "isCollapse": false,
-              "x": 324,
-              "y": 530
-            },
-            "fields": [],
-            "familyId": "ple.weekly",
-            "thirdParty": false,
-            "size": {
-              "width": 208,
-              "height": 70
-            },
-            "description": "记录回读和审查结论",
-            "references": [
-              "GATE"
+              "VERIFY"
             ]
           }
         }
@@ -626,11 +449,11 @@
     },
     {
       "id": "FINISH",
-      "name": "保存最终黑板",
+      "name": "保存最终记录",
       "type": "model",
       "color": "#327354",
       "x": 60,
-      "y": 530,
+      "y": 555,
       "select": false,
       "locked": false,
       "pendant": {
@@ -640,7 +463,7 @@
             "id": "FINISH",
             "model": {
               "module": "sys",
-              "modelTitle": "保存最终黑板",
+              "modelTitle": "保存最终记录",
               "name": "FINISH",
               "id": "FINISH",
               "pk": [],
@@ -651,7 +474,7 @@
               "modelId": "FINISH",
               "isCollapse": false,
               "x": 60,
-              "y": 530
+              "y": 555
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -660,8 +483,53 @@
               "width": 208,
               "height": 70
             },
-            "description": "记录状态及产物路径",
+            "description": "追踪审查状态及文件路径",
             "references": [
+              "FINISH"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CHECK_STOP",
+      "name": "清单缺口待补",
+      "type": "model",
+      "color": "#825468",
+      "x": 324,
+      "y": 555,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "CHECK_STOP",
+            "model": {
+              "module": "sys",
+              "modelTitle": "清单缺口待补",
+              "name": "CHECK_STOP",
+              "id": "CHECK_STOP",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "CHECK_STOP",
+              "modelId": "CHECK_STOP",
+              "isCollapse": false,
+              "x": 324,
+              "y": 555
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "清单无法核验时结束本轮",
+            "references": [
+              "CHECK_STATUS",
               "FINISH"
             ]
           }
@@ -674,7 +542,7 @@
       "type": "model",
       "color": "#825468",
       "x": 1116,
-      "y": 674,
+      "y": 555,
       "select": false,
       "locked": false,
       "pendant": {
@@ -695,7 +563,7 @@
               "modelId": "PAUSE",
               "isCollapse": false,
               "x": 1116,
-              "y": 674
+              "y": 555
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -704,7 +572,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "保留故障节点输入",
+            "description": "结果保留在运行轨迹",
             "references": [
               "ROUTE",
               "FINISH"
@@ -723,15 +591,15 @@
       "points": [
         {
           "x": 268,
-          "y": 191.0
+          "y": 189.0
         },
         {
           "x": 324,
-          "y": 191.0
+          "y": 189.0
         }
       ],
       "fromElementId": "RECON",
-      "toElementId": "SOLVE",
+      "toElementId": "CHECKS",
       "pendant": {
         "data": {
           "type": "relation",
@@ -744,7 +612,7 @@
               "relationTitle": "",
               "relationType": "ONE2ONE",
               "modelMainId": "RECON",
-              "modelRelatedId": "SOLVE",
+              "modelRelatedId": "CHECKS",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -766,15 +634,15 @@
       "points": [
         {
           "x": 532,
-          "y": 191.0
+          "y": 189.0
         },
         {
           "x": 588,
-          "y": 191.0
+          "y": 189.0
         }
       ],
-      "fromElementId": "SOLVE",
-      "toElementId": "PHYSICS",
+      "fromElementId": "CHECKS",
+      "toElementId": "SOLVE",
       "pendant": {
         "data": {
           "type": "relation",
@@ -786,8 +654,8 @@
               "relationName": "fill-r1",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "SOLVE",
-              "modelRelatedId": "PHYSICS",
+              "modelMainId": "CHECKS",
+              "modelRelatedId": "SOLVE",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -809,14 +677,14 @@
       "points": [
         {
           "x": 796,
-          "y": 191.0
+          "y": 189.0
         },
         {
           "x": 852,
-          "y": 191.0
+          "y": 189.0
         }
       ],
-      "fromElementId": "PHYSICS",
+      "fromElementId": "SOLVE",
       "toElementId": "AUDIT_1",
       "pendant": {
         "data": {
@@ -829,7 +697,7 @@
               "relationName": "fill-r2",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "PHYSICS",
+              "modelMainId": "SOLVE",
               "modelRelatedId": "AUDIT_1",
               "modelMainKey": [],
               "modelRelatedKey": []
@@ -852,11 +720,11 @@
       "points": [
         {
           "x": 1060,
-          "y": 191.0
+          "y": 189.0
         },
         {
           "x": 1116,
-          "y": 191.0
+          "y": 189.0
         }
       ],
       "fromElementId": "AUDIT_1",
@@ -895,11 +763,11 @@
       "points": [
         {
           "x": 1220.0,
-          "y": 226
+          "y": 224
         },
         {
           "x": 1220.0,
-          "y": 344
+          "y": 340
         }
       ],
       "fromElementId": "AUDIT_2",
@@ -938,15 +806,15 @@
       "points": [
         {
           "x": 1116,
-          "y": 379.0
+          "y": 375.0
         },
         {
           "x": 1060,
-          "y": 379.0
+          "y": 375.0
         }
       ],
       "fromElementId": "GATE",
-      "toElementId": "SNAPSHOT",
+      "toElementId": "REVISE",
       "pendant": {
         "data": {
           "type": "relation",
@@ -959,7 +827,7 @@
               "relationTitle": "",
               "relationType": "ONE2ONE",
               "modelMainId": "GATE",
-              "modelRelatedId": "SNAPSHOT",
+              "modelRelatedId": "REVISE",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -975,21 +843,29 @@
     },
     {
       "id": "fill-r6",
-      "name": "",
+      "name": "只回修标记条目",
       "type": "relation",
       "color": "#936019",
       "points": [
         {
-          "x": 852,
-          "y": 379.0
+          "x": 956.0,
+          "y": 340
         },
         {
-          "x": 796,
-          "y": 379.0
+          "x": 956,
+          "y": 271
+        },
+        {
+          "x": 692,
+          "y": 271
+        },
+        {
+          "x": 692.0,
+          "y": 224
         }
       ],
-      "fromElementId": "SNAPSHOT",
-      "toElementId": "LOOKUP",
+      "fromElementId": "REVISE",
+      "toElementId": "SOLVE",
       "pendant": {
         "data": {
           "type": "relation",
@@ -999,10 +875,10 @@
             "relation": {
               "id": "fill-r6",
               "relationName": "fill-r6",
-              "relationTitle": "",
+              "relationTitle": "只回修标记条目",
               "relationType": "ONE2ONE",
-              "modelMainId": "SNAPSHOT",
-              "modelRelatedId": "LOOKUP",
+              "modelMainId": "REVISE",
+              "modelRelatedId": "SOLVE",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -1018,21 +894,29 @@
     },
     {
       "id": "fill-r7",
-      "name": "",
+      "name": "证据或决定待核",
       "type": "relation",
-      "color": "#936019",
+      "color": "#5B578E",
       "points": [
         {
-          "x": 588,
-          "y": 379.0
+          "x": 1220.0,
+          "y": 410
         },
         {
-          "x": 532,
-          "y": 379.0
+          "x": 1220,
+          "y": 451
+        },
+        {
+          "x": 692,
+          "y": 451
+        },
+        {
+          "x": 692.0,
+          "y": 410
         }
       ],
-      "fromElementId": "LOOKUP",
-      "toElementId": "REPAIR",
+      "fromElementId": "GATE",
+      "toElementId": "HOLD",
       "pendant": {
         "data": {
           "type": "relation",
@@ -1042,17 +926,17 @@
             "relation": {
               "id": "fill-r7",
               "relationName": "fill-r7",
-              "relationTitle": "",
+              "relationTitle": "证据或决定待核",
               "relationType": "ONE2ONE",
-              "modelMainId": "LOOKUP",
-              "modelRelatedId": "REPAIR",
+              "modelMainId": "GATE",
+              "modelRelatedId": "HOLD",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "fill-r7",
               "relationId": "fill-r7",
-              "color": "#936019",
+              "color": "#5B578E",
               "points": []
             }
           }
@@ -1061,21 +945,29 @@
     },
     {
       "id": "fill-r8",
-      "name": "",
+      "name": "放行或达到回修上限",
       "type": "relation",
-      "color": "#936019",
+      "color": "#327354",
       "points": [
         {
-          "x": 324,
-          "y": 379.0
+          "x": 1220.0,
+          "y": 410
         },
         {
-          "x": 268,
-          "y": 379.0
+          "x": 1220,
+          "y": 509
+        },
+        {
+          "x": 428,
+          "y": 509
+        },
+        {
+          "x": 428.0,
+          "y": 410
         }
       ],
-      "fromElementId": "REPAIR",
-      "toElementId": "COMPARE",
+      "fromElementId": "GATE",
+      "toElementId": "EXPORT",
       "pendant": {
         "data": {
           "type": "relation",
@@ -1085,17 +977,17 @@
             "relation": {
               "id": "fill-r8",
               "relationName": "fill-r8",
-              "relationTitle": "",
+              "relationTitle": "放行或达到回修上限",
               "relationType": "ONE2ONE",
-              "modelMainId": "REPAIR",
-              "modelRelatedId": "COMPARE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "EXPORT",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "fill-r8",
               "relationId": "fill-r8",
-              "color": "#936019",
+              "color": "#327354",
               "points": []
             }
           }
@@ -1104,29 +996,21 @@
     },
     {
       "id": "fill-r9",
-      "name": "局部修订后重新核验",
+      "name": "",
       "type": "relation",
-      "color": "#936019",
+      "color": "#327354",
       "points": [
         {
-          "x": 164.0,
-          "y": 344
+          "x": 588,
+          "y": 375.0
         },
         {
-          "x": 164,
-          "y": 253
-        },
-        {
-          "x": 692,
-          "y": 253
-        },
-        {
-          "x": 692.0,
-          "y": 226
+          "x": 532,
+          "y": 375.0
         }
       ],
-      "fromElementId": "COMPARE",
-      "toElementId": "PHYSICS",
+      "fromElementId": "HOLD",
+      "toElementId": "EXPORT",
       "pendant": {
         "data": {
           "type": "relation",
@@ -1136,17 +1020,17 @@
             "relation": {
               "id": "fill-r9",
               "relationName": "fill-r9",
-              "relationTitle": "局部修订后重新核验",
+              "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "COMPARE",
-              "modelRelatedId": "PHYSICS",
+              "modelMainId": "HOLD",
+              "modelRelatedId": "EXPORT",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "fill-r9",
               "relationId": "fill-r9",
-              "color": "#936019",
+              "color": "#327354",
               "points": []
             }
           }
@@ -1155,21 +1039,21 @@
     },
     {
       "id": "fill-r10",
-      "name": "证据不足",
+      "name": "",
       "type": "relation",
-      "color": "#5B578E",
+      "color": "#327354",
       "points": [
         {
-          "x": 1220.0,
-          "y": 414
+          "x": 324,
+          "y": 375.0
         },
         {
-          "x": 1220.0,
-          "y": 530
+          "x": 268,
+          "y": 375.0
         }
       ],
-      "fromElementId": "GATE",
-      "toElementId": "HOLD",
+      "fromElementId": "EXPORT",
+      "toElementId": "VERIFY",
       "pendant": {
         "data": {
           "type": "relation",
@@ -1179,17 +1063,17 @@
             "relation": {
               "id": "fill-r10",
               "relationName": "fill-r10",
-              "relationTitle": "证据不足",
+              "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "GATE",
-              "modelRelatedId": "HOLD",
+              "modelMainId": "EXPORT",
+              "modelRelatedId": "VERIFY",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "fill-r10",
               "relationId": "fill-r10",
-              "color": "#5B578E",
+              "color": "#327354",
               "points": []
             }
           }
@@ -1198,29 +1082,21 @@
     },
     {
       "id": "fill-r11",
-      "name": "放行",
+      "name": "",
       "type": "relation",
       "color": "#327354",
       "points": [
         {
-          "x": 1220.0,
-          "y": 414
+          "x": 164.0,
+          "y": 410
         },
         {
-          "x": 1220,
-          "y": 463
-        },
-        {
-          "x": 956,
-          "y": 463
-        },
-        {
-          "x": 956.0,
-          "y": 530
+          "x": 164.0,
+          "y": 555
         }
       ],
-      "fromElementId": "GATE",
-      "toElementId": "EXPORT",
+      "fromElementId": "VERIFY",
+      "toElementId": "FINISH",
       "pendant": {
         "data": {
           "type": "relation",
@@ -1230,10 +1106,10 @@
             "relation": {
               "id": "fill-r11",
               "relationName": "fill-r11",
-              "relationTitle": "放行",
+              "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "GATE",
-              "modelRelatedId": "EXPORT",
+              "modelMainId": "VERIFY",
+              "modelRelatedId": "FINISH",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -1249,21 +1125,37 @@
     },
     {
       "id": "fill-r12",
-      "name": "",
+      "name": "清单无可用条目",
       "type": "relation",
-      "color": "#327354",
+      "color": "#825468",
       "points": [
         {
-          "x": 1116,
-          "y": 565.0
+          "x": 428.0,
+          "y": 224
         },
         {
-          "x": 1060,
-          "y": 565.0
+          "x": 428,
+          "y": 247
+        },
+        {
+          "x": 302,
+          "y": 247
+        },
+        {
+          "x": 302,
+          "y": 534
+        },
+        {
+          "x": 428,
+          "y": 534
+        },
+        {
+          "x": 428.0,
+          "y": 555
         }
       ],
-      "fromElementId": "HOLD",
-      "toElementId": "EXPORT",
+      "fromElementId": "CHECKS",
+      "toElementId": "CHECK_STOP",
       "pendant": {
         "data": {
           "type": "relation",
@@ -1273,17 +1165,17 @@
             "relation": {
               "id": "fill-r12",
               "relationName": "fill-r12",
-              "relationTitle": "",
+              "relationTitle": "清单无可用条目",
               "relationType": "ONE2ONE",
-              "modelMainId": "HOLD",
-              "modelRelatedId": "EXPORT",
+              "modelMainId": "CHECKS",
+              "modelRelatedId": "CHECK_STOP",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "fill-r12",
               "relationId": "fill-r12",
-              "color": "#327354",
+              "color": "#825468",
               "points": []
             }
           }
@@ -1294,19 +1186,19 @@
       "id": "fill-r13",
       "name": "",
       "type": "relation",
-      "color": "#327354",
+      "color": "#825468",
       "points": [
         {
-          "x": 852,
-          "y": 565.0
+          "x": 324,
+          "y": 590.0
         },
         {
-          "x": 796,
-          "y": 565.0
+          "x": 268,
+          "y": 590.0
         }
       ],
-      "fromElementId": "EXPORT",
-      "toElementId": "VERIFY",
+      "fromElementId": "CHECK_STOP",
+      "toElementId": "FINISH",
       "pendant": {
         "data": {
           "type": "relation",
@@ -1318,15 +1210,15 @@
               "relationName": "fill-r13",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "EXPORT",
-              "modelRelatedId": "VERIFY",
+              "modelMainId": "CHECK_STOP",
+              "modelRelatedId": "FINISH",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "fill-r13",
               "relationId": "fill-r13",
-              "color": "#327354",
+              "color": "#825468",
               "points": []
             }
           }
@@ -1337,19 +1229,27 @@
       "id": "fill-r14",
       "name": "",
       "type": "relation",
-      "color": "#327354",
+      "color": "#825468",
       "points": [
         {
-          "x": 588,
-          "y": 565.0
+          "x": 1324,
+          "y": 375.0
         },
         {
-          "x": 532,
-          "y": 565.0
+          "x": 1360,
+          "y": 375
+        },
+        {
+          "x": 1360,
+          "y": 590
+        },
+        {
+          "x": 1324,
+          "y": 590.0
         }
       ],
-      "fromElementId": "VERIFY",
-      "toElementId": "FINAL_GATE",
+      "fromElementId": "GATE",
+      "toElementId": "PAUSE",
       "pendant": {
         "data": {
           "type": "relation",
@@ -1361,108 +1261,14 @@
               "relationName": "fill-r14",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "VERIFY",
-              "modelRelatedId": "FINAL_GATE",
-              "modelMainKey": [],
-              "modelRelatedKey": []
-            },
-            "link": {
-              "id": "fill-r14",
-              "relationId": "fill-r14",
-              "color": "#327354",
-              "points": []
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "fill-r15",
-      "name": "",
-      "type": "relation",
-      "color": "#327354",
-      "points": [
-        {
-          "x": 324,
-          "y": 565.0
-        },
-        {
-          "x": 268,
-          "y": 565.0
-        }
-      ],
-      "fromElementId": "FINAL_GATE",
-      "toElementId": "FINISH",
-      "pendant": {
-        "data": {
-          "type": "relation",
-          "detail": {
-            "id": "fill-r15",
-            "thirdParty": false,
-            "relation": {
-              "id": "fill-r15",
-              "relationName": "fill-r15",
-              "relationTitle": "",
-              "relationType": "ONE2ONE",
-              "modelMainId": "FINAL_GATE",
-              "modelRelatedId": "FINISH",
-              "modelMainKey": [],
-              "modelRelatedKey": []
-            },
-            "link": {
-              "id": "fill-r15",
-              "relationId": "fill-r15",
-              "color": "#327354",
-              "points": []
-            }
-          }
-        }
-      }
-    },
-    {
-      "id": "fill-r16",
-      "name": "连续通信失败",
-      "type": "relation",
-      "color": "#825468",
-      "points": [
-        {
-          "x": 1324,
-          "y": 379.0
-        },
-        {
-          "x": 1360,
-          "y": 379
-        },
-        {
-          "x": 1360,
-          "y": 709
-        },
-        {
-          "x": 1324,
-          "y": 709.0
-        }
-      ],
-      "fromElementId": "GATE",
-      "toElementId": "PAUSE",
-      "pendant": {
-        "data": {
-          "type": "relation",
-          "detail": {
-            "id": "fill-r16",
-            "thirdParty": false,
-            "relation": {
-              "id": "fill-r16",
-              "relationName": "fill-r16",
-              "relationTitle": "连续通信失败",
-              "relationType": "ONE2ONE",
               "modelMainId": "GATE",
               "modelRelatedId": "PAUSE",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
-              "id": "fill-r16",
-              "relationId": "fill-r16",
+              "id": "fill-r14",
+              "relationId": "fill-r14",
               "color": "#825468",
               "points": []
             }

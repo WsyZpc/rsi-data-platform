@@ -2,56 +2,12 @@
   "id": "landscape",
   "elements": [
     {
-      "id": "INIT",
-      "name": "建立审查黑板",
-      "type": "model",
-      "color": "#245C69",
-      "x": 90,
-      "y": 167,
-      "select": false,
-      "locked": false,
-      "pendant": {
-        "data": {
-          "type": "model",
-          "detail": {
-            "id": "INIT",
-            "model": {
-              "module": "sys",
-              "modelTitle": "建立审查黑板",
-              "name": "INIT",
-              "id": "INIT",
-              "pk": [],
-              "fields": []
-            },
-            "component": {
-              "id": "INIT",
-              "modelId": "INIT",
-              "isCollapse": false,
-              "x": 90,
-              "y": 167
-            },
-            "fields": [],
-            "familyId": "ple.weekly",
-            "thirdParty": false,
-            "size": {
-              "width": 208,
-              "height": 70
-            },
-            "description": "载入题面与交付要求",
-            "references": [
-              "INIT"
-            ]
-          }
-        }
-      }
-    },
-    {
       "id": "RECON",
-      "name": "材料扫描",
+      "name": "扫描原始材料",
       "type": "model",
       "color": "#245C69",
-      "x": 554,
-      "y": 167,
+      "x": 60,
+      "y": 154,
       "select": false,
       "locked": false,
       "pendant": {
@@ -61,7 +17,7 @@
             "id": "RECON",
             "model": {
               "module": "sys",
-              "modelTitle": "材料扫描",
+              "modelTitle": "扫描原始材料",
               "name": "RECON",
               "id": "RECON",
               "pk": [],
@@ -71,8 +27,8 @@
               "id": "RECON",
               "modelId": "RECON",
               "isCollapse": false,
-              "x": 554,
-              "y": 167
+              "x": 60,
+              "y": 154
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -81,8 +37,9 @@
               "width": 208,
               "height": 70
             },
-            "description": "索引批准函、图纸、日历",
+            "description": "批准函、L4 图纸及报审记录",
             "references": [
+              "INIT",
               "RECON"
             ]
           }
@@ -90,33 +47,33 @@
       }
     },
     {
-      "id": "CHECK",
-      "name": "景观规则核验",
+      "id": "CHECKS",
+      "name": "提取并核验必查项",
       "type": "model",
       "color": "#245C69",
-      "x": 1018,
-      "y": 167,
+      "x": 324,
+      "y": 154,
       "select": false,
       "locked": false,
       "pendant": {
         "data": {
           "type": "model",
           "detail": {
-            "id": "CHECK",
+            "id": "CHECKS",
             "model": {
               "module": "sys",
-              "modelTitle": "景观规则核验",
-              "name": "CHECK",
-              "id": "CHECK",
+              "modelTitle": "提取并核验必查项",
+              "name": "CHECKS",
+              "id": "CHECKS",
               "pk": [],
               "fields": []
             },
             "component": {
-              "id": "CHECK",
-              "modelId": "CHECK",
+              "id": "CHECKS",
+              "modelId": "CHECKS",
               "isCollapse": false,
-              "x": 1018,
-              "y": 167
+              "x": 324,
+              "y": 154
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -125,9 +82,236 @@
               "width": 208,
               "height": 70
             },
-            "description": "条款适用、树量、报审时序",
+            "description": "绑定条款原文和适用范围",
             "references": [
-              "CHECK"
+              "CHECKS",
+              "CHECK_STATUS"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "SOLVE",
+      "name": "按必查项形成意见",
+      "type": "model",
+      "color": "#245C69",
+      "x": 588,
+      "y": 154,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "SOLVE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "按必查项形成意见",
+              "name": "SOLVE",
+              "id": "SOLVE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "SOLVE",
+              "modelId": "SOLVE",
+              "isCollapse": false,
+              "x": 588,
+              "y": 154
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "核对条款、树量与报审时序",
+            "references": [
+              "SOLVE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "AUDIT_1",
+      "name": "实体与来源审计",
+      "type": "model",
+      "color": "#245C69",
+      "x": 852,
+      "y": 154,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "AUDIT_1",
+            "model": {
+              "module": "sys",
+              "modelTitle": "实体与来源审计",
+              "name": "AUDIT_1",
+              "id": "AUDIT_1",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "AUDIT_1",
+              "modelId": "AUDIT_1",
+              "isCollapse": false,
+              "x": 852,
+              "y": 154
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "核对批准主体与景观范围",
+            "references": [
+              "PHYSICS",
+              "AUDIT_1"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "AUDIT_2",
+      "name": "逐项核查覆盖与归因",
+      "type": "model",
+      "color": "#245C69",
+      "x": 1116,
+      "y": 154,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "AUDIT_2",
+            "model": {
+              "module": "sys",
+              "modelTitle": "逐项核查覆盖与归因",
+              "name": "AUDIT_2",
+              "id": "AUDIT_2",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "AUDIT_2",
+              "modelId": "AUDIT_2",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 154
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "核验条款、引用及对应结论",
+            "references": [
+              "AUDIT_2"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CHECK_STOP",
+      "name": "清单缺口待补",
+      "type": "model",
+      "color": "#825468",
+      "x": 60,
+      "y": 355,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "CHECK_STOP",
+            "model": {
+              "module": "sys",
+              "modelTitle": "清单缺口待补",
+              "name": "CHECK_STOP",
+              "id": "CHECK_STOP",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "CHECK_STOP",
+              "modelId": "CHECK_STOP",
+              "isCollapse": false,
+              "x": 60,
+              "y": 355
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "保存缺口并结束本轮",
+            "references": [
+              "CHECK_STATUS",
+              "FINISH"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "REVISE",
+      "name": "选择返修范围",
+      "type": "model",
+      "color": "#936019",
+      "x": 788,
+      "y": 355,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "REVISE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "选择返修范围",
+              "name": "REVISE",
+              "id": "REVISE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "REVISE",
+              "modelId": "REVISE",
+              "isCollapse": false,
+              "x": 788,
+              "y": 355
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "定向补证或整轮重审",
+            "references": [
+              "REPAIR_SCOPE",
+              "SNAPSHOT",
+              "LOOKUP",
+              "REPAIR",
+              "COMPARE"
             ]
           }
         }
@@ -135,11 +319,11 @@
     },
     {
       "id": "GATE",
-      "name": "证据门禁",
+      "name": "证据门禁与裁决",
       "type": "model",
       "color": "#5B578E",
-      "x": 1018,
-      "y": 337,
+      "x": 1116,
+      "y": 355,
       "select": false,
       "locked": false,
       "pendant": {
@@ -149,7 +333,7 @@
             "id": "GATE",
             "model": {
               "module": "sys",
-              "modelTitle": "证据门禁",
+              "modelTitle": "证据门禁与裁决",
               "name": "GATE",
               "id": "GATE",
               "pk": [],
@@ -159,8 +343,8 @@
               "id": "GATE",
               "modelId": "GATE",
               "isCollapse": false,
-              "x": 1018,
-              "y": 337
+              "x": 1116,
+              "y": 355
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -169,9 +353,54 @@
               "width": 208,
               "height": 70
             },
-            "description": "规划书面认定仍待取得",
+            "description": "放行、待核、返修或暂停",
             "references": [
-              "GATE"
+              "GATE",
+              "ROUTE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "HOLD",
+      "name": "保留待核与开放项",
+      "type": "model",
+      "color": "#5B578E",
+      "x": 1116,
+      "y": 553,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "HOLD",
+            "model": {
+              "module": "sys",
+              "modelTitle": "保留待核与开放项",
+              "name": "HOLD",
+              "id": "HOLD",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "HOLD",
+              "modelId": "HOLD",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 553
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "书面认定欠缺时保留条件",
+            "references": [
+              "HOLD"
             ]
           }
         }
@@ -179,11 +408,11 @@
     },
     {
       "id": "EXPORT",
-      "name": "导出 L4 备忘录",
+      "name": "导出 Word 审查意见",
       "type": "model",
       "color": "#327354",
-      "x": 554,
-      "y": 337,
+      "x": 852,
+      "y": 553,
       "select": false,
       "locked": false,
       "pendant": {
@@ -193,7 +422,7 @@
             "id": "EXPORT",
             "model": {
               "module": "sys",
-              "modelTitle": "导出 L4 备忘录",
+              "modelTitle": "导出 Word 审查意见",
               "name": "EXPORT",
               "id": "EXPORT",
               "pk": [],
@@ -203,8 +432,8 @@
               "id": "EXPORT",
               "modelId": "EXPORT",
               "isCollapse": false,
-              "x": 554,
-              "y": 337
+              "x": 852,
+              "y": 553
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -213,9 +442,10 @@
               "width": 208,
               "height": 70
             },
-            "description": "写入批准依据和待办事项",
+            "description": "记录逐项处置及原始出处",
             "references": [
-              "EXPORT"
+              "SELECT_DELIVERY",
+              "DELIVER_REVIEW"
             ]
           }
         }
@@ -223,11 +453,11 @@
     },
     {
       "id": "VERIFY",
-      "name": "Word 回读",
+      "name": "回读 Word",
       "type": "model",
       "color": "#327354",
-      "x": 90,
-      "y": 337,
+      "x": 588,
+      "y": 553,
       "select": false,
       "locked": false,
       "pendant": {
@@ -237,7 +467,7 @@
             "id": "VERIFY",
             "model": {
               "module": "sys",
-              "modelTitle": "Word 回读",
+              "modelTitle": "回读 Word",
               "name": "VERIFY",
               "id": "VERIFY",
               "pk": [],
@@ -247,8 +477,8 @@
               "id": "VERIFY",
               "modelId": "VERIFY",
               "isCollapse": false,
-              "x": 90,
-              "y": 337
+              "x": 588,
+              "y": 553
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -257,9 +487,98 @@
               "width": 208,
               "height": 70
             },
-            "description": "核对文件路径及内容",
+            "description": "检查实际交付件与格式",
             "references": [
-              "VERIFY"
+              "DELIVER_REVIEW"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "FINISH",
+      "name": "保存最终记录",
+      "type": "model",
+      "color": "#327354",
+      "x": 324,
+      "y": 553,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "FINISH",
+            "model": {
+              "module": "sys",
+              "modelTitle": "保存最终记录",
+              "name": "FINISH",
+              "id": "FINISH",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "FINISH",
+              "modelId": "FINISH",
+              "isCollapse": false,
+              "x": 324,
+              "y": 553
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "追踪审查状态及文件路径",
+            "references": [
+              "FINISH"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PAUSE",
+      "name": "通信暂停",
+      "type": "model",
+      "color": "#825468",
+      "x": 1116,
+      "y": 672,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "PAUSE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "通信暂停",
+              "name": "PAUSE",
+              "id": "PAUSE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "PAUSE",
+              "modelId": "PAUSE",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 672
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "保存故障节点以便续跑",
+            "references": [
+              "ROUTE",
+              "FINISH"
             ]
           }
         }
@@ -269,21 +588,21 @@
   "links": [
     {
       "id": "landscape-r0",
-      "name": "任务上下文",
+      "name": "",
       "type": "relation",
       "color": "#245C69",
       "points": [
         {
-          "x": 298,
-          "y": 202.0
+          "x": 268,
+          "y": 189.0
         },
         {
-          "x": 554,
-          "y": 202.0
+          "x": 324,
+          "y": 189.0
         }
       ],
-      "fromElementId": "INIT",
-      "toElementId": "RECON",
+      "fromElementId": "RECON",
+      "toElementId": "CHECKS",
       "pendant": {
         "data": {
           "type": "relation",
@@ -293,10 +612,10 @@
             "relation": {
               "id": "landscape-r0",
               "relationName": "landscape-r0",
-              "relationTitle": "任务上下文",
+              "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "INIT",
-              "modelRelatedId": "RECON",
+              "modelMainId": "RECON",
+              "modelRelatedId": "CHECKS",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -312,21 +631,21 @@
     },
     {
       "id": "landscape-r1",
-      "name": "有效材料",
+      "name": "",
       "type": "relation",
       "color": "#245C69",
       "points": [
         {
-          "x": 762,
-          "y": 202.0
+          "x": 532,
+          "y": 189.0
         },
         {
-          "x": 1018,
-          "y": 202.0
+          "x": 588,
+          "y": 189.0
         }
       ],
-      "fromElementId": "RECON",
-      "toElementId": "CHECK",
+      "fromElementId": "CHECKS",
+      "toElementId": "SOLVE",
       "pendant": {
         "data": {
           "type": "relation",
@@ -336,10 +655,10 @@
             "relation": {
               "id": "landscape-r1",
               "relationName": "landscape-r1",
-              "relationTitle": "有效材料",
+              "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "RECON",
-              "modelRelatedId": "CHECK",
+              "modelMainId": "CHECKS",
+              "modelRelatedId": "SOLVE",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -355,21 +674,21 @@
     },
     {
       "id": "landscape-r2",
-      "name": "审查结论与缺口",
+      "name": "",
       "type": "relation",
-      "color": "#5B578E",
+      "color": "#245C69",
       "points": [
         {
-          "x": 1122.0,
-          "y": 237
+          "x": 796,
+          "y": 189.0
         },
         {
-          "x": 1122.0,
-          "y": 337
+          "x": 852,
+          "y": 189.0
         }
       ],
-      "fromElementId": "CHECK",
-      "toElementId": "GATE",
+      "fromElementId": "SOLVE",
+      "toElementId": "AUDIT_1",
       "pendant": {
         "data": {
           "type": "relation",
@@ -379,17 +698,17 @@
             "relation": {
               "id": "landscape-r2",
               "relationName": "landscape-r2",
-              "relationTitle": "审查结论与缺口",
+              "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "CHECK",
-              "modelRelatedId": "GATE",
+              "modelMainId": "SOLVE",
+              "modelRelatedId": "AUDIT_1",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "landscape-r2",
               "relationId": "landscape-r2",
-              "color": "#5B578E",
+              "color": "#245C69",
               "points": []
             }
           }
@@ -398,21 +717,21 @@
     },
     {
       "id": "landscape-r3",
-      "name": "保留待决条件",
+      "name": "",
       "type": "relation",
-      "color": "#327354",
+      "color": "#245C69",
       "points": [
         {
-          "x": 1018,
-          "y": 372.0
+          "x": 1060,
+          "y": 189.0
         },
         {
-          "x": 762,
-          "y": 372.0
+          "x": 1116,
+          "y": 189.0
         }
       ],
-      "fromElementId": "GATE",
-      "toElementId": "EXPORT",
+      "fromElementId": "AUDIT_1",
+      "toElementId": "AUDIT_2",
       "pendant": {
         "data": {
           "type": "relation",
@@ -422,17 +741,17 @@
             "relation": {
               "id": "landscape-r3",
               "relationName": "landscape-r3",
-              "relationTitle": "保留待决条件",
+              "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "GATE",
-              "modelRelatedId": "EXPORT",
+              "modelMainId": "AUDIT_1",
+              "modelRelatedId": "AUDIT_2",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "landscape-r3",
               "relationId": "landscape-r3",
-              "color": "#327354",
+              "color": "#245C69",
               "points": []
             }
           }
@@ -441,21 +760,29 @@
     },
     {
       "id": "landscape-r4",
-      "name": "已落盘文档",
+      "name": "清单无可用条目",
       "type": "relation",
-      "color": "#327354",
+      "color": "#825468",
       "points": [
         {
-          "x": 554,
-          "y": 372.0
+          "x": 428.0,
+          "y": 224
         },
         {
-          "x": 298,
-          "y": 372.0
+          "x": 428,
+          "y": 282
+        },
+        {
+          "x": 164,
+          "y": 282
+        },
+        {
+          "x": 164.0,
+          "y": 355
         }
       ],
-      "fromElementId": "EXPORT",
-      "toElementId": "VERIFY",
+      "fromElementId": "CHECKS",
+      "toElementId": "CHECK_STOP",
       "pendant": {
         "data": {
           "type": "relation",
@@ -465,7 +792,375 @@
             "relation": {
               "id": "landscape-r4",
               "relationName": "landscape-r4",
-              "relationTitle": "已落盘文档",
+              "relationTitle": "清单无可用条目",
+              "relationType": "ONE2ONE",
+              "modelMainId": "CHECKS",
+              "modelRelatedId": "CHECK_STOP",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r4",
+              "relationId": "landscape-r4",
+              "color": "#825468",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r5",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 1220.0,
+          "y": 224
+        },
+        {
+          "x": 1220.0,
+          "y": 355
+        }
+      ],
+      "fromElementId": "AUDIT_2",
+      "toElementId": "GATE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r5",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r5",
+              "relationName": "landscape-r5",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "AUDIT_2",
+              "modelRelatedId": "GATE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r5",
+              "relationId": "landscape-r5",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r6",
+      "name": "",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 1116,
+          "y": 390.0
+        },
+        {
+          "x": 996,
+          "y": 390.0
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "REVISE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r6",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r6",
+              "relationName": "landscape-r6",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "REVISE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r6",
+              "relationId": "landscape-r6",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r7",
+      "name": "整轮重审",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 844.0,
+          "y": 355
+        },
+        {
+          "x": 844,
+          "y": 307
+        },
+        {
+          "x": 692,
+          "y": 307
+        },
+        {
+          "x": 692.0,
+          "y": 224
+        }
+      ],
+      "fromElementId": "REVISE",
+      "toElementId": "SOLVE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r7",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r7",
+              "relationName": "landscape-r7",
+              "relationTitle": "整轮重审",
+              "relationType": "ONE2ONE",
+              "modelMainId": "REVISE",
+              "modelRelatedId": "SOLVE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r7",
+              "relationId": "landscape-r7",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r8",
+      "name": "补证后复审",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 892.0,
+          "y": 355
+        },
+        {
+          "x": 892,
+          "y": 283
+        },
+        {
+          "x": 1014,
+          "y": 283
+        },
+        {
+          "x": 1014.0,
+          "y": 224
+        }
+      ],
+      "fromElementId": "REVISE",
+      "toElementId": "AUDIT_1",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r8",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r8",
+              "relationName": "landscape-r8",
+              "relationTitle": "补证后复审",
+              "relationType": "ONE2ONE",
+              "modelMainId": "REVISE",
+              "modelRelatedId": "AUDIT_1",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r8",
+              "relationId": "landscape-r8",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r9",
+      "name": "",
+      "type": "relation",
+      "color": "#5B578E",
+      "points": [
+        {
+          "x": 1220.0,
+          "y": 425
+        },
+        {
+          "x": 1220.0,
+          "y": 553
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "HOLD",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r9",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r9",
+              "relationName": "landscape-r9",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "HOLD",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r9",
+              "relationId": "landscape-r9",
+              "color": "#5B578E",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r10",
+      "name": "放行或达到返修上限",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 1175.0,
+          "y": 425
+        },
+        {
+          "x": 1175,
+          "y": 494
+        },
+        {
+          "x": 956,
+          "y": 494
+        },
+        {
+          "x": 956.0,
+          "y": 553
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "EXPORT",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r10",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r10",
+              "relationName": "landscape-r10",
+              "relationTitle": "放行或达到返修上限",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "EXPORT",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r10",
+              "relationId": "landscape-r10",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r11",
+      "name": "",
+      "type": "relation",
+      "color": "#5B578E",
+      "points": [
+        {
+          "x": 1116,
+          "y": 588.0
+        },
+        {
+          "x": 1060,
+          "y": 588.0
+        }
+      ],
+      "fromElementId": "HOLD",
+      "toElementId": "EXPORT",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r11",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r11",
+              "relationName": "landscape-r11",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "HOLD",
+              "modelRelatedId": "EXPORT",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r11",
+              "relationId": "landscape-r11",
+              "color": "#5B578E",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r12",
+      "name": "",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 852,
+          "y": 588.0
+        },
+        {
+          "x": 796,
+          "y": 588.0
+        }
+      ],
+      "fromElementId": "EXPORT",
+      "toElementId": "VERIFY",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r12",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r12",
+              "relationName": "landscape-r12",
+              "relationTitle": "",
               "relationType": "ONE2ONE",
               "modelMainId": "EXPORT",
               "modelRelatedId": "VERIFY",
@@ -473,9 +1168,103 @@
               "modelRelatedKey": []
             },
             "link": {
-              "id": "landscape-r4",
-              "relationId": "landscape-r4",
+              "id": "landscape-r12",
+              "relationId": "landscape-r12",
               "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r13",
+      "name": "",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 588,
+          "y": 588.0
+        },
+        {
+          "x": 532,
+          "y": 588.0
+        }
+      ],
+      "fromElementId": "VERIFY",
+      "toElementId": "FINISH",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r13",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r13",
+              "relationName": "landscape-r13",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "VERIFY",
+              "modelRelatedId": "FINISH",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r13",
+              "relationId": "landscape-r13",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "landscape-r14",
+      "name": "",
+      "type": "relation",
+      "color": "#825468",
+      "points": [
+        {
+          "x": 1324,
+          "y": 390.0
+        },
+        {
+          "x": 1402,
+          "y": 390
+        },
+        {
+          "x": 1402,
+          "y": 707
+        },
+        {
+          "x": 1324,
+          "y": 707.0
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "PAUSE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "landscape-r14",
+            "thirdParty": false,
+            "relation": {
+              "id": "landscape-r14",
+              "relationName": "landscape-r14",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "PAUSE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "landscape-r14",
+              "relationId": "landscape-r14",
+              "color": "#825468",
               "points": []
             }
           }

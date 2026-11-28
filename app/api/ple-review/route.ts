@@ -1,17 +1,20 @@
+import { execFile } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { readFile, stat } from 'node:fs/promises';
 import { request as httpRequest } from 'node:http';
 import { request as httpsRequest } from 'node:https';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
+import { promisify } from 'node:util';
 
 import { pleReviewTasks } from '@/src/flows/ple-review';
-import type { PlePhysicalCheck, PleReviewResult, PleReviewRun, PleReviewTaskId } from '@/src/flows/ple-review';
+import type { PleGradingResult, PlePhysicalCheck, PleReviewResult, PleReviewRun, PleReviewTaskId } from '@/src/flows/ple-review';
 
 export const runtime = 'nodejs';
 
 const flowPrefix = '@com.horsecoder.common.whuTalent.flowTesting.core/FLOW_PLE_';
 const runTimeoutMs = 60 * 60 * 1000;
+const executeFile = promisify(execFile);
 
 // Preserve the latest run per task between requests and local development reloads.
 const reviewServer = globalThis as typeof globalThis & {
@@ -44,6 +47,10 @@ function text(value: unknown) {
 
 function count(value: unknown) {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? value : null;
+}
+
+function finite(value: unknown) {
+  return typeof value === 'number' && Number.isFinite(value) ? value : null;
 }
 
 function parseRecord(value: unknown) {
@@ -97,8 +104,35 @@ function postToRsi(endpoint: URL, payload: string, signal: AbortSignal) {
   });
 }
 
-async function runReview(task: (typeof pleReviewTasks)[PleReviewTaskId], instruction: string): Promise<PleReviewResult> {
-  const backend = process.env.RSI_BACKEND_ORIGIN || 'http://localhost:39910';
+async function gradeArtifact(task: string, artifact: string | null, status: string, taskRoot: string): Promise<PleGradingResult> {
+  if (!artifact || status === 'TRANSPORT_PAUSED') return { state: 'skipped', message: '本次没有完成可提交评分的交付物。' };
+  const script = process.env.PLE_SCORER_SCRIPT;
+  const kit = process.env.PLE_EVAL_KIT;
+  const artifactRoot = process.env.PLE_SCORE_ARTIFACT_ROOT;
+  if (!script || !kit || !artifactRoot) return { state: 'skipped', message: '本次评分未配置，详见前端 README。' };
+  const python = process.env.PLE_SCORER_PYTHON || join(kit, '.venv', 'bin', 'python');
+  const runsDir = process.env.PLE_SCORE_RUNS_DIR || join(homedir(), 'ple-score-runs');
+  try {
+    const { stdout } = await executeFile(python, [
+      script, '--task', task, '--artifact', artifact, '--artifact-root', artifactRoot,
+      '--kit', kit, '--tasks-dir', taskRoot, '--runs-dir', runsDir,
+    ], { encoding: 'utf8', maxBuffer: 64 * 1024, timeout: 21 * 60 * 1000 });
+    const payload = parseRecord(stdout);
+    const score = finite(payload?.score);
+    if (payload?.state === 'measured' && score !== null) {
+      return { state: 'measured', score, points: finite(payload.weighted_points), maximum: finite(payload.possible_weighted_points) };
+    }
+    if (payload?.state === 'unmeasured' || payload?.state === 'error') {
+      return { state: payload.state, message: text(payload.message) ?? '本次评分未得到有效结果。' };
+    }
+  } catch {
+    return { state: 'error', message: '评分进程无法启动或超时，请检查评分环境。' };
+  }
+  return { state: 'error', message: '评分入口没有返回可读的结果。' };
+}
+
+async function runReview(task: (typeof pleReviewTasks)[PleReviewTaskId], instruction: string, taskRoot: string): Promise<PleReviewResult> {
+  const backend = process.env.RSI_BACKEND_ORIGIN || 'http://127.0.0.1:18080';
   const timeout = AbortSignal.timeout(runTimeoutMs);
   let response: Awaited<ReturnType<typeof postToRsi>>;
   try {
@@ -153,6 +187,7 @@ async function runReview(task: (typeof pleReviewTasks)[PleReviewTaskId], instruc
     decisionReason: text(parseRecord(board.retry_feedback)?.reason),
     physicalChecks: physicalChecks(board.physical_check_results),
     physicalPatch: patchStatus ? { status: patchStatus, calls: count(solver?.patch_calls) } : null,
+    grading: await gradeArtifact(task.taskId, artifactPath, status, taskRoot),
   };
 }
 
@@ -199,7 +234,7 @@ export async function POST(request: Request) {
   const id = randomUUID();
   const run: PleReviewRun = { id, state: 'running' };
   runs.set(taskId, run);
-  void runReview(task, instruction).then((result) => {
+  void runReview(task, instruction, taskRoot).then((result) => {
     runs.set(taskId, { id, state: 'finished', result });
   }, (error: unknown) => {
     const message = error instanceof Error ? error.message : '运行失败，请检查 RSI 后端日志。';

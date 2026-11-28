@@ -5,7 +5,7 @@ import type { LoginProps } from './types';
 import VisualDiagram from '@horsecoder/visual-core';
 import { Button, Modal } from 'antd';
 import { pleReviewTasks } from '@/src/flows/ple-review';
-import type { PleReviewResult, PleReviewRun, PleReviewTaskId } from '@/src/flows/ple-review';
+import type { PleCaseFeedback, PleReviewResult, PleReviewRun, PleReviewTaskId } from '@/src/flows/ple-review';
 
 import type {
   ElementState,
@@ -22,7 +22,7 @@ import type { Point } from '@/utils/design/Point';
 import { refreshCanvasLocked, setView } from './handler/handler/diagramHandler';
 
 import lesView from '@/public/weekly-flow-assets/les.json';
-import { fillCompactionReview } from './test/fill_compaction_review';
+import fillView from '@/public/weekly-flow-assets/fill.json';
 import landscapeView from '@/public/weekly-flow-assets/landscape.json';
 import estimateView from '@/public/weekly-flow-assets/estimate.json';
 import fireView from '@/public/weekly-flow-assets/fire.json';
@@ -68,7 +68,7 @@ function toReviewView(view: typeof lesView): ViewState {
 
 const workflows = [
   { id: 'les', label: 'LES 网格分辨率', view: toReviewView(lesView) },
-  { id: 'fill', label: '填土压实验收', view: fillCompactionReview },
+  { id: 'fill', label: '填土压实验收', view: toReviewView(fillView) },
   { id: 'landscape', label: '景观 L4', view: toReviewView(landscapeView) },
   { id: 'estimate', label: '工程估算', view: toReviewView(estimateView) },
   { id: 'fire', label: 'E119 火灾验证', view: toReviewView(fireView) },
@@ -176,10 +176,38 @@ const LoginPage: React.FC<LoginProps> = () => {
   const [workflow, setWorkflow] = useState<(typeof workflows)[number]>(workflows[0]);
   const [results, setResults] = useState<Partial<Record<PleReviewTaskId, PleReviewResult>>>({});
   const [resultOpen, setResultOpen] = useState(false);
+  const [feedback, setFeedback] = useState<{ task: string; cases?: PleCaseFeedback[]; error?: string }>();
   const taskId = workflow.id === 'site' ? null : workflow.id;
   const score = taskId ? pleReviewTasks[taskId] : null;
   const result = taskId ? results[taskId] : undefined;
   const physicalChecks = result?.physicalChecks ?? [];
+  const caseFeedback = feedback?.task === workflow.id ? feedback : null;
+
+  function openResult() {
+    if (!resultOpen) setFeedback(undefined);
+    setResultOpen(true);
+  }
+
+  useEffect(() => {
+    if (!resultOpen) return;
+    const controller = new AbortController();
+    const task = workflow.id;
+    async function loadFeedback() {
+      try {
+        const query = new URLSearchParams({ task });
+        const response = await fetch('/api/ple-case-feedback?' + query, { signal: controller.signal });
+        const data = await response.json() as { cases?: PleCaseFeedback[]; message?: string };
+        if (!response.ok || !Array.isArray(data.cases)) throw new Error(data.message ?? '案例记录暂不可用。');
+        if (!controller.signal.aborted) setFeedback({ task, cases: data.cases });
+      } catch (error) {
+        if (!controller.signal.aborted) {
+          setFeedback({ task, error: error instanceof Error ? error.message : '案例记录暂不可用。' });
+        }
+      }
+    }
+    void loadFeedback();
+    return () => controller.abort();
+  }, [resultOpen, workflow.id]);
 
   // 内部数据: diagramRefInner(diagramRef)
   const diagramRef = useRef<React.ComponentRef<typeof VisualDiagram>>(null);
@@ -255,7 +283,6 @@ const LoginPage: React.FC<LoginProps> = () => {
           ))}
         </div>
         <span className={styles.workflowSummary} aria-live="polite">
-          {!result && workflow.id === 'fill' && '历史回放 · 局部修订 1 次 · 覆盖 10/10 · '}
           {score ? (
             <>
               基线 {score.baseline}/{score.possible}
@@ -263,20 +290,20 @@ const LoginPage: React.FC<LoginProps> = () => {
               {'（' + score.scoreMethod + '）'}
             </>
           ) : 'P10 本地回放 · 结构和几何通过 · 约束 11/17 · 得分 0.324'}
-          {running && ' · 正在运行'}
+          {running && ' · 正在运行并等待评分'}
           {result && !running && (
             <>
               {' · 本次：' + reviewStatus(result.status)}
               {result.retries !== null && ' · 局部修订 ' + result.retries + ' 次'}
               {result.coverage && ' · 覆盖 ' + result.coverage.covered + '/' + result.coverage.required}
-              {' · 本次待评分'}
+              {result.grading?.state === 'measured'
+                ? ' · 本次实测 ' + result.grading.score.toFixed(3)
+                : ' · 本次未测得分数'}
             </>
           )}
         </span>
         {runError && <span role="alert">{runError}</span>}
-        {result && !running && (
-          <Button type="link" onClick={() => setResultOpen(true)}>查看本次结果</Button>
-        )}
+        <Button type="link" onClick={openResult}>{result && !running ? '查看本次结果' : '查看案例记录'}</Button>
         {taskId ? <Button
           className={styles.divButton0}
           type="primary"
@@ -300,7 +327,7 @@ const LoginPage: React.FC<LoginProps> = () => {
               if (run.state === 'failed') throw new Error(run.message);
               const review = run.result;
               setResults((previous) => ({ ...previous, [taskId]: review }));
-              setResultOpen(true);
+              openResult();
             } catch (error) {
               setRunError(error instanceof Error ? error.message : '运行失败。');
             } finally {
@@ -319,7 +346,7 @@ const LoginPage: React.FC<LoginProps> = () => {
         // {...props.actions.eventsDiv}
         canvasConfig={canvasConfig}
       />
-      <Modal title={workflow.label + '运行结果'} open={resultOpen} footer={null}
+      <Modal title={workflow.label + (result ? '运行结果' : '案例记录')} open={resultOpen} footer={null}
         onCancel={() => setResultOpen(false)}>
         {result && (
           <>
@@ -351,12 +378,33 @@ const LoginPage: React.FC<LoginProps> = () => {
                 ))}
               </ul>
             )}
-            <p>本次评分：待评分</p>
+            {result.grading?.state === 'measured' ? (
+              <p>本次评分：{result.grading.score.toFixed(3)}
+                {result.grading.points !== null && result.grading.maximum !== null
+                  && '（' + result.grading.points + '/' + result.grading.maximum + ' 分）'}</p>
+            ) : <p>本次评分：{result.grading?.message ?? '此轮未记录评分。'}</p>}
             {result.schemaOk !== null && <p>交付物回读：{result.schemaOk ? '通过' : '未通过'}</p>}
             {result.artifactPath && <p style={{ overflowWrap: 'anywhere' }}>交付物：{result.artifactPath}</p>}
             {result.traceId && <p style={{ overflowWrap: 'anywhere' }}>追踪编号：{result.traceId}</p>}
           </>
         )}
+        <section aria-label="案例验收记录">
+          <h3>案例验收记录（本地 CSV）</h3>
+          {!caseFeedback && <p>正在读取案例记录…</p>}
+          {caseFeedback?.error && <p>{caseFeedback.error}</p>}
+          {caseFeedback?.cases?.length === 0 && <p>CSV 中暂无这道题的案例记录。</p>}
+          {caseFeedback?.cases && caseFeedback.cases.length > 0 && (
+            <ul>
+              {caseFeedback.cases.map(({ id, issue, criteria, status }) => (
+                <li key={id}>
+                  <p><strong>{id} · {issue}</strong></p>
+                  <p>验收判据：{criteria}</p>
+                  <p>记录状态：{status}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       </Modal>
     </>
   );

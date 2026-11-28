@@ -7,7 +7,7 @@
       "type": "model",
       "color": "#245C69",
       "x": 60,
-      "y": 168,
+      "y": 156,
       "select": false,
       "locked": false,
       "pendant": {
@@ -28,7 +28,7 @@
               "modelId": "RECON",
               "isCollapse": false,
               "x": 60,
-              "y": 168
+              "y": 156
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -52,7 +52,7 @@
       "type": "model",
       "color": "#245C69",
       "x": 324,
-      "y": 168,
+      "y": 156,
       "select": false,
       "locked": false,
       "pendant": {
@@ -73,7 +73,7 @@
               "modelId": "CHECKLIST",
               "isCollapse": false,
               "x": 324,
-              "y": 168
+              "y": 156
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -96,7 +96,7 @@
       "type": "model",
       "color": "#245C69",
       "x": 588,
-      "y": 168,
+      "y": 156,
       "select": false,
       "locked": false,
       "pendant": {
@@ -117,7 +117,7 @@
               "modelId": "PREPARE",
               "isCollapse": false,
               "x": 588,
-              "y": 168
+              "y": 156
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -126,7 +126,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "生成带单位的复算操作数",
+            "description": "原估算、图纸和管段记录",
             "references": [
               "PREPARE"
             ]
@@ -135,12 +135,56 @@
       }
     },
     {
-      "id": "INVENTORY",
-      "name": "盘点图纸项目",
+      "id": "BIND_EVIDENCE",
+      "name": "锁定计量与定价证据",
       "type": "model",
       "color": "#245C69",
       "x": 852,
-      "y": 168,
+      "y": 156,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "BIND_EVIDENCE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "锁定计量与定价证据",
+              "name": "BIND_EVIDENCE",
+              "id": "BIND_EVIDENCE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "BIND_EVIDENCE",
+              "modelId": "BIND_EVIDENCE",
+              "isCollapse": false,
+              "x": 852,
+              "y": 156
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "固定有图纸或价目表依据的项",
+            "references": [
+              "BIND_EVIDENCE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "INVENTORY",
+      "name": "逐条补充盘点",
+      "type": "model",
+      "color": "#245C69",
+      "x": 1116,
+      "y": 156,
       "select": false,
       "locked": false,
       "pendant": {
@@ -150,7 +194,7 @@
             "id": "INVENTORY",
             "model": {
               "module": "sys",
-              "modelTitle": "盘点图纸项目",
+              "modelTitle": "逐条补充盘点",
               "name": "INVENTORY",
               "id": "INVENTORY",
               "pk": [],
@@ -160,8 +204,8 @@
               "id": "INVENTORY",
               "modelId": "INVENTORY",
               "isCollapse": false,
-              "x": 852,
-              "y": 168
+              "x": 1116,
+              "y": 156
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -170,7 +214,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "核对 C-6、C-8、C-9",
+            "description": "保留已核验计量，补齐遗漏对象",
             "references": [
               "INVENTORY"
             ]
@@ -180,11 +224,11 @@
     },
     {
       "id": "MAP",
-      "name": "逐行匹配",
+      "name": "匹配未决清单行",
       "type": "model",
       "color": "#245C69",
       "x": 1116,
-      "y": 168,
+      "y": 363,
       "select": false,
       "locked": false,
       "pendant": {
@@ -194,7 +238,7 @@
             "id": "MAP",
             "model": {
               "module": "sys",
-              "modelTitle": "逐行匹配",
+              "modelTitle": "匹配未决清单行",
               "name": "MAP",
               "id": "MAP",
               "pk": [],
@@ -205,7 +249,7 @@
               "modelId": "MAP",
               "isCollapse": false,
               "x": 1116,
-              "y": 168
+              "y": 363
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -214,7 +258,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "原清单与图纸项目双向核对",
+            "description": "逐行确认依据或记录无匹配",
             "references": [
               "MAP"
             ]
@@ -224,11 +268,11 @@
     },
     {
       "id": "CALC",
-      "name": "确定性复算",
+      "name": "确定性双向对账",
       "type": "model",
       "color": "#245C69",
-      "x": 1116,
-      "y": 362,
+      "x": 852,
+      "y": 363,
       "select": false,
       "locked": false,
       "pendant": {
@@ -238,7 +282,7 @@
             "id": "CALC",
             "model": {
               "module": "sys",
-              "modelTitle": "确定性复算",
+              "modelTitle": "确定性双向对账",
               "name": "CALC",
               "id": "CALC",
               "pk": [],
@@ -248,8 +292,8 @@
               "id": "CALC",
               "modelId": "CALC",
               "isCollapse": false,
-              "x": 1116,
-              "y": 362
+              "x": 852,
+              "y": 363
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -258,7 +302,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "数量、单价、小计、保函",
+            "description": "核对数量、单价和小计",
             "references": [
               "CALC"
             ]
@@ -271,8 +315,8 @@
       "name": "裁决与分支",
       "type": "model",
       "color": "#5B578E",
-      "x": 852,
-      "y": 362,
+      "x": 588,
+      "y": 363,
       "select": false,
       "locked": false,
       "pendant": {
@@ -292,8 +336,8 @@
               "id": "GATE",
               "modelId": "GATE",
               "isCollapse": false,
-              "x": 852,
-              "y": 362
+              "x": 588,
+              "y": 363
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -302,7 +346,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "至多一次局部修订",
+            "description": "资料缺口保留，回修未决行",
             "references": [
               "GATE",
               "ROUTE"
@@ -316,8 +360,8 @@
       "name": "导出签字备忘录",
       "type": "model",
       "color": "#327354",
-      "x": 588,
-      "y": 362,
+      "x": 324,
+      "y": 363,
       "select": false,
       "locked": false,
       "pendant": {
@@ -337,8 +381,8 @@
               "id": "EXPORT",
               "modelId": "EXPORT",
               "isCollapse": false,
-              "x": 588,
-              "y": 362
+              "x": 324,
+              "y": 363
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -347,7 +391,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "通过或暂缓，写明依据",
+            "description": "对账、坡道结论和待核项",
             "references": [
               "EXPORT"
             ]
@@ -360,8 +404,8 @@
       "name": "回读 Word",
       "type": "model",
       "color": "#327354",
-      "x": 324,
-      "y": 362,
+      "x": 60,
+      "y": 363,
       "select": false,
       "locked": false,
       "pendant": {
@@ -381,8 +425,8 @@
               "id": "VERIFY",
               "modelId": "VERIFY",
               "isCollapse": false,
-              "x": 324,
-              "y": 362
+              "x": 60,
+              "y": 363
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -391,7 +435,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "复核金额、签收人和日期",
+            "description": "复核金额、坡道说明和日期",
             "references": [
               "VERIFY"
             ]
@@ -405,7 +449,7 @@
       "type": "model",
       "color": "#327354",
       "x": 60,
-      "y": 362,
+      "y": 597,
       "select": false,
       "locked": false,
       "pendant": {
@@ -426,7 +470,7 @@
               "modelId": "FINISH",
               "isCollapse": false,
               "x": 60,
-              "y": 362
+              "y": 597
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -435,7 +479,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "黑板、耗时与产物路径",
+            "description": "保存黑板、耗时与产物路径",
             "references": [
               "FINISH"
             ]
@@ -448,8 +492,8 @@
       "name": "通信暂停",
       "type": "model",
       "color": "#825468",
-      "x": 852,
-      "y": 603,
+      "x": 588,
+      "y": 597,
       "select": false,
       "locked": false,
       "pendant": {
@@ -469,8 +513,8 @@
               "id": "PAUSE",
               "modelId": "PAUSE",
               "isCollapse": false,
-              "x": 852,
-              "y": 603
+              "x": 588,
+              "y": 597
             },
             "fields": [],
             "familyId": "ple.weekly",
@@ -498,11 +542,11 @@
       "points": [
         {
           "x": 268,
-          "y": 203.0
+          "y": 191.0
         },
         {
           "x": 324,
-          "y": 203.0
+          "y": 191.0
         }
       ],
       "fromElementId": "RECON",
@@ -541,11 +585,11 @@
       "points": [
         {
           "x": 532,
-          "y": 203.0
+          "y": 191.0
         },
         {
           "x": 588,
-          "y": 203.0
+          "y": 191.0
         }
       ],
       "fromElementId": "CHECKLIST",
@@ -584,15 +628,15 @@
       "points": [
         {
           "x": 796,
-          "y": 203.0
+          "y": 191.0
         },
         {
           "x": 852,
-          "y": 203.0
+          "y": 191.0
         }
       ],
       "fromElementId": "PREPARE",
-      "toElementId": "INVENTORY",
+      "toElementId": "BIND_EVIDENCE",
       "pendant": {
         "data": {
           "type": "relation",
@@ -605,7 +649,7 @@
               "relationTitle": "",
               "relationType": "ONE2ONE",
               "modelMainId": "PREPARE",
-              "modelRelatedId": "INVENTORY",
+              "modelRelatedId": "BIND_EVIDENCE",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -627,15 +671,15 @@
       "points": [
         {
           "x": 1060,
-          "y": 203.0
+          "y": 191.0
         },
         {
           "x": 1116,
-          "y": 203.0
+          "y": 191.0
         }
       ],
-      "fromElementId": "INVENTORY",
-      "toElementId": "MAP",
+      "fromElementId": "BIND_EVIDENCE",
+      "toElementId": "INVENTORY",
       "pendant": {
         "data": {
           "type": "relation",
@@ -647,8 +691,8 @@
               "relationName": "estimate-r3",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "INVENTORY",
-              "modelRelatedId": "MAP",
+              "modelMainId": "BIND_EVIDENCE",
+              "modelRelatedId": "INVENTORY",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -670,15 +714,15 @@
       "points": [
         {
           "x": 1220.0,
-          "y": 238
+          "y": 226
         },
         {
           "x": 1220.0,
-          "y": 362
+          "y": 363
         }
       ],
-      "fromElementId": "MAP",
-      "toElementId": "CALC",
+      "fromElementId": "INVENTORY",
+      "toElementId": "MAP",
       "pendant": {
         "data": {
           "type": "relation",
@@ -690,8 +734,8 @@
               "relationName": "estimate-r4",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "MAP",
-              "modelRelatedId": "CALC",
+              "modelMainId": "INVENTORY",
+              "modelRelatedId": "MAP",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -713,15 +757,15 @@
       "points": [
         {
           "x": 1116,
-          "y": 397.0
+          "y": 398.0
         },
         {
           "x": 1060,
-          "y": 397.0
+          "y": 398.0
         }
       ],
-      "fromElementId": "CALC",
-      "toElementId": "GATE",
+      "fromElementId": "MAP",
+      "toElementId": "CALC",
       "pendant": {
         "data": {
           "type": "relation",
@@ -733,8 +777,8 @@
               "relationName": "estimate-r5",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "CALC",
-              "modelRelatedId": "GATE",
+              "modelMainId": "MAP",
+              "modelRelatedId": "CALC",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -752,19 +796,19 @@
       "id": "estimate-r6",
       "name": "",
       "type": "relation",
-      "color": "#327354",
+      "color": "#245C69",
       "points": [
         {
           "x": 852,
-          "y": 397.0
+          "y": 398.0
         },
         {
           "x": 796,
-          "y": 397.0
+          "y": 398.0
         }
       ],
-      "fromElementId": "GATE",
-      "toElementId": "EXPORT",
+      "fromElementId": "CALC",
+      "toElementId": "GATE",
       "pendant": {
         "data": {
           "type": "relation",
@@ -776,15 +820,15 @@
               "relationName": "estimate-r6",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "GATE",
-              "modelRelatedId": "EXPORT",
+              "modelMainId": "CALC",
+              "modelRelatedId": "GATE",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "estimate-r6",
               "relationId": "estimate-r6",
-              "color": "#327354",
+              "color": "#245C69",
               "points": []
             }
           }
@@ -799,15 +843,15 @@
       "points": [
         {
           "x": 588,
-          "y": 397.0
+          "y": 398.0
         },
         {
           "x": 532,
-          "y": 397.0
+          "y": 398.0
         }
       ],
-      "fromElementId": "EXPORT",
-      "toElementId": "VERIFY",
+      "fromElementId": "GATE",
+      "toElementId": "EXPORT",
       "pendant": {
         "data": {
           "type": "relation",
@@ -819,8 +863,8 @@
               "relationName": "estimate-r7",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "EXPORT",
-              "modelRelatedId": "VERIFY",
+              "modelMainId": "GATE",
+              "modelRelatedId": "EXPORT",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -842,15 +886,15 @@
       "points": [
         {
           "x": 324,
-          "y": 397.0
+          "y": 398.0
         },
         {
           "x": 268,
-          "y": 397.0
+          "y": 398.0
         }
       ],
-      "fromElementId": "VERIFY",
-      "toElementId": "FINISH",
+      "fromElementId": "EXPORT",
+      "toElementId": "VERIFY",
       "pendant": {
         "data": {
           "type": "relation",
@@ -862,8 +906,8 @@
               "relationName": "estimate-r8",
               "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "VERIFY",
-              "modelRelatedId": "FINISH",
+              "modelMainId": "EXPORT",
+              "modelRelatedId": "VERIFY",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
@@ -879,33 +923,21 @@
     },
     {
       "id": "estimate-r9",
-      "name": "仅修订待核行",
+      "name": "",
       "type": "relation",
-      "color": "#936019",
+      "color": "#327354",
       "points": [
         {
-          "x": 956.0,
-          "y": 362
+          "x": 164.0,
+          "y": 433
         },
         {
-          "x": 956,
-          "y": 291
-        },
-        {
-          "x": 1092,
-          "y": 291
-        },
-        {
-          "x": 1092,
-          "y": 203
-        },
-        {
-          "x": 1116,
-          "y": 203.0
+          "x": 164.0,
+          "y": 597
         }
       ],
-      "fromElementId": "GATE",
-      "toElementId": "MAP",
+      "fromElementId": "VERIFY",
+      "toElementId": "FINISH",
       "pendant": {
         "data": {
           "type": "relation",
@@ -915,17 +947,17 @@
             "relation": {
               "id": "estimate-r9",
               "relationName": "estimate-r9",
-              "relationTitle": "仅修订待核行",
+              "relationTitle": "",
               "relationType": "ONE2ONE",
-              "modelMainId": "GATE",
-              "modelRelatedId": "MAP",
+              "modelMainId": "VERIFY",
+              "modelRelatedId": "FINISH",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "estimate-r9",
               "relationId": "estimate-r9",
-              "color": "#936019",
+              "color": "#327354",
               "points": []
             }
           }
@@ -934,21 +966,33 @@
     },
     {
       "id": "estimate-r10",
-      "name": "通信重试后仍失败",
+      "name": "只回修未决的清单行",
       "type": "relation",
-      "color": "#825468",
+      "color": "#936019",
       "points": [
         {
-          "x": 956.0,
-          "y": 432
+          "x": 692.0,
+          "y": 363
         },
         {
-          "x": 956.0,
-          "y": 603
+          "x": 692,
+          "y": 289
+        },
+        {
+          "x": 1092,
+          "y": 289
+        },
+        {
+          "x": 1092,
+          "y": 398
+        },
+        {
+          "x": 1116,
+          "y": 398.0
         }
       ],
       "fromElementId": "GATE",
-      "toElementId": "PAUSE",
+      "toElementId": "MAP",
       "pendant": {
         "data": {
           "type": "relation",
@@ -958,17 +1002,17 @@
             "relation": {
               "id": "estimate-r10",
               "relationName": "estimate-r10",
-              "relationTitle": "通信重试后仍失败",
+              "relationTitle": "只回修未决的清单行",
               "relationType": "ONE2ONE",
               "modelMainId": "GATE",
-              "modelRelatedId": "PAUSE",
+              "modelRelatedId": "MAP",
               "modelMainKey": [],
               "modelRelatedKey": []
             },
             "link": {
               "id": "estimate-r10",
               "relationId": "estimate-r10",
-              "color": "#825468",
+              "color": "#936019",
               "points": []
             }
           }
@@ -977,25 +1021,21 @@
     },
     {
       "id": "estimate-r11",
-      "name": "保留断点并结束本次请求",
+      "name": "通信重试后仍失败",
       "type": "relation",
       "color": "#825468",
       "points": [
         {
-          "x": 852,
-          "y": 638.0
+          "x": 692.0,
+          "y": 433
         },
         {
-          "x": 164,
-          "y": 638
-        },
-        {
-          "x": 164.0,
-          "y": 432
+          "x": 692.0,
+          "y": 597
         }
       ],
-      "fromElementId": "PAUSE",
-      "toElementId": "FINISH",
+      "fromElementId": "GATE",
+      "toElementId": "PAUSE",
       "pendant": {
         "data": {
           "type": "relation",
@@ -1005,6 +1045,49 @@
             "relation": {
               "id": "estimate-r11",
               "relationName": "estimate-r11",
+              "relationTitle": "通信重试后仍失败",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "PAUSE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r11",
+              "relationId": "estimate-r11",
+              "color": "#825468",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r12",
+      "name": "保留断点并结束本次请求",
+      "type": "relation",
+      "color": "#825468",
+      "points": [
+        {
+          "x": 588,
+          "y": 632.0
+        },
+        {
+          "x": 268,
+          "y": 632.0
+        }
+      ],
+      "fromElementId": "PAUSE",
+      "toElementId": "FINISH",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r12",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r12",
+              "relationName": "estimate-r12",
               "relationTitle": "保留断点并结束本次请求",
               "relationType": "ONE2ONE",
               "modelMainId": "PAUSE",
@@ -1013,8 +1096,8 @@
               "modelRelatedKey": []
             },
             "link": {
-              "id": "estimate-r11",
-              "relationId": "estimate-r11",
+              "id": "estimate-r12",
+              "relationId": "estimate-r12",
               "color": "#825468",
               "points": []
             }

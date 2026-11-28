@@ -18,9 +18,9 @@ export const pleReviewTasks = {
     flow: 'ENTITY_REVIEW',
     schema: 'docx',
     baseline: 2,
-    recorded: 7,
+    recorded: 51,
     possible: 82,
-    scoreMethod: '历史回放',
+    scoreMethod: '原评分器回放',
   },
   fill: {
     taskId: 'fill-compaction-acceptance',
@@ -40,9 +40,9 @@ export const pleReviewTasks = {
     flow: 'LANDSCAPE_REVIEW',
     schema: JSON.stringify({ format: 'docx', artifact_filename: 'Memo_to_Callaway_L4_Revision.docx' }),
     baseline: 12,
-    recorded: 65,
+    recorded: 72,
     possible: 77,
-    scoreMethod: '自动清单版',
+    scoreMethod: '最新备忘录复评分',
   },
   estimate: {
     taskId: 'engineers-estimate-check',
@@ -50,8 +50,8 @@ export const pleReviewTasks = {
     materials: 'environment/files',
     flow: 'ESTIMATE_REVIEW',
     schema: JSON.stringify({ format: 'docx' }),
-    baseline: 3,
-    recorded: 2,
+    baseline: 2,
+    recorded: 25,
     possible: 46,
     scoreMethod: '本地单题实测',
   },
@@ -62,13 +62,20 @@ export const pleReviewTasks = {
     flow: 'FIRE_VALIDATION_REVIEW',
     schema: 'docx',
     baseline: 52,
-    recorded: null,
+    recorded: 75,
     possible: 208,
-    scoreMethod: '新版待评分',
+    scoreMethod: '早期备忘录复评分',
   },
 } as const satisfies Record<string, ReviewTask>;
 
 export type PleReviewTaskId = keyof typeof pleReviewTasks;
+
+export type PleCaseFeedback = {
+  id: string;
+  issue: string;
+  criteria: string;
+  status: string;
+};
 
 export type PlePhysicalCheck = {
   claimId: string;
@@ -88,7 +95,12 @@ export type PleReviewResult = {
   decisionReason: string | null;
   physicalChecks: PlePhysicalCheck[];
   physicalPatch: { status: string; calls: number | null } | null;
+  grading: PleGradingResult;
 };
+
+export type PleGradingResult =
+  | { state: 'measured'; score: number; points: number | null; maximum: number | null }
+  | { state: 'unmeasured' | 'error' | 'skipped'; message: string };
 
 export type PleReviewRun =
   | { id: string; state: 'running' }

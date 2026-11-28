@@ -392,7 +392,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "传热归因、偏差方向、温升",
+            "description": "共同传热、局部热点与温升",
             "references": [
               "CONTENT"
             ]
@@ -447,7 +447,7 @@
     },
     {
       "id": "REPAIR",
-      "name": "定向补证",
+      "name": "按条目定向补证",
       "type": "model",
       "color": "#936019",
       "x": 60,
@@ -461,7 +461,7 @@
             "id": "REPAIR",
             "model": {
               "module": "sys",
-              "modelTitle": "定向补证",
+              "modelTitle": "按条目定向补证",
               "name": "REPAIR",
               "id": "REPAIR",
               "pk": [],
@@ -481,7 +481,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "保留黑板，按条目回修",
+            "description": "保留有效证据与已核验结论",
             "references": [
               "REPAIR_EVIDENCE"
             ]
@@ -623,7 +623,7 @@
     },
     {
       "id": "PAUSE",
-      "name": "暂停或返回待核",
+      "name": "暂停或保留待核",
       "type": "model",
       "color": "#825468",
       "x": 60,
@@ -637,7 +637,7 @@
             "id": "PAUSE",
             "model": {
               "module": "sys",
-              "modelTitle": "暂停或返回待核",
+              "modelTitle": "暂停或保留待核",
               "name": "PAUSE",
               "id": "PAUSE",
               "pk": [],
@@ -657,7 +657,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "保存通信或清单缺口",
+            "description": "记录通信或清单检查点",
             "references": [
               "CHECK_STATE",
               "ROUTE",

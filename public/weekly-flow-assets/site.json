@@ -79,7 +79,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "逐栋读取实体、楼层、几何",
+            "description": "建筑层级、几何、道路及网络",
             "references": [
               "READ_BACK"
             ]
@@ -89,7 +89,7 @@
     },
     {
       "id": "GATE",
-      "name": "结果仲裁",
+      "name": "产物门禁",
       "type": "model",
       "color": "#5B578E",
       "x": 588,
@@ -103,7 +103,7 @@
             "id": "GATE",
             "model": {
               "module": "sys",
-              "modelTitle": "结果仲裁",
+              "modelTitle": "产物门禁",
               "name": "GATE",
               "id": "GATE",
               "pk": [],
@@ -123,7 +123,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "检查结果与返修预算",
+            "description": "根据契约决定交付或返修",
             "references": [
               "GATE"
             ]
@@ -209,7 +209,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "结构 → 几何 → 工程约束",
+            "description": "结构、几何及工程约束分层检查",
             "references": []
           }
         }
@@ -343,7 +343,7 @@
     },
     {
       "id": "CONSTRAINTS",
-      "name": "17 项约束评估",
+      "name": "17 项工程约束",
       "type": "model",
       "color": "#327354",
       "x": 1116,
@@ -357,7 +357,7 @@
             "id": "CONSTRAINTS",
             "model": {
               "module": "sys",
-              "modelTitle": "17 项约束评估",
+              "modelTitle": "17 项工程约束",
               "name": "CONSTRAINTS",
               "id": "CONSTRAINTS",
               "pk": [],
@@ -377,7 +377,7 @@
               "width": 208,
               "height": 70
             },
-            "description": "已满足 11 项，得分 0.324",
+            "description": "历史复评满足 11 项",
             "references": []
           }
         }

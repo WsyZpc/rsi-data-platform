@@ -9,12 +9,12 @@ import { setView, refreshCanvasLocked } from '@/src/xpages/Login/handler/handler
 import styles from './page.module.css';
 
 const tasks = [
-  { id: 'les', label: 'LES 网格', summary: 'C3 区域适用性待核验，编号 4 审查项保持开放。' },
-  { id: 'fill', label: '填土压实', summary: '固定模型回复测试已补入料源和 RFI 079 条件，Item 054 仍开放。' },
-  { id: 'landscape', label: '景观 L4', summary: '备忘录已记录 Condition 14 的适用范围，书面认定仍待取得。' },
-  { id: 'estimate', label: '工程估算', summary: 'Section 2 图纸对账、逐行金额复算和保函回读。' },
-  { id: 'fire', label: 'E119 火灾验证', summary: '双判据复算、实体与来源审计、独立归因审校、交付前内容核对与定向返修。' },
-  { id: 'site', label: '数据中心 IFC', summary: '按契约回读、仲裁并定位返修。本地原评分器通过结构和几何层，满足 11/17 项约束，得分 0.324。' },
+  { id: 'les', label: 'LES 网格', summary: '默认复核原始证据并导出回读。显式配置可进入通用物理复算和局部修订。' },
+  { id: 'fill', label: '填土压实', summary: '提取必查项，逐检测点核验料源、批准条件和处置，按缺口回修并回读 Word。' },
+  { id: 'landscape', label: '景观 L4', summary: '提取带出处的必查项，核验条款、树量和报审时序，保留待定条件并回读 Word。' },
+  { id: 'estimate', label: '工程估算', summary: '锁定图纸计量和单价，保留已核验记录并回修未决清单行。' },
+  { id: 'fire', label: 'E119 火灾验证', summary: '双判据复算、独立归因审校、内容核对和定向返修，通信暂停时保留断点。' },
+  { id: 'site', label: '数据中心 IFC', summary: 'RSI 按契约回读和仲裁；在本地修订 IFC，再分层复评结构、几何与工程约束。' },
 ];
 const config: VisualCanvasConfig = {
   toolbarConfig: [],
