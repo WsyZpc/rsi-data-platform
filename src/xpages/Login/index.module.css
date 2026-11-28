@@ -1,0 +1,49 @@
+.div {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f4f7fa;
+  border-bottom: 1px solid #d9e3ec;
+}
+
+.divButton0 {
+  margin-left: auto;
+}
+
+.workflowSelector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workflowSummary {
+  color: #314962;
+  font-size: 14px;
+}
+
+.fillNode {
+  display: grid;
+  place-items: center;
+  width: 166px;
+  height: 55px;
+  border-radius: 8px;
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fillLinkLabel {
+  paint-order: stroke fill;
+  stroke: white;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  font-size: 13px;
+  font-weight: 600;
+}
+

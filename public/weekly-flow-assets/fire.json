@@ -1,0 +1,1511 @@
+{
+  "id": "fire",
+  "elements": [
+    {
+      "id": "RECON",
+      "name": "锁定与扫描材料",
+      "type": "model",
+      "color": "#245C69",
+      "x": 60,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "RECON",
+            "model": {
+              "module": "sys",
+              "modelTitle": "锁定与扫描材料",
+              "name": "RECON",
+              "id": "RECON",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "RECON",
+              "modelId": "RECON",
+              "isCollapse": false,
+              "x": 60,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "题面、试验、曲线、认证",
+            "references": [
+              "INIT",
+              "RECON"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CHECKLIST",
+      "name": "提取必查项",
+      "type": "model",
+      "color": "#245C69",
+      "x": 324,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "CHECKLIST",
+            "model": {
+              "module": "sys",
+              "modelTitle": "提取必查项",
+              "name": "CHECKLIST",
+              "id": "CHECKLIST",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "CHECKLIST",
+              "modelId": "CHECKLIST",
+              "isCollapse": false,
+              "x": 324,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "原文出处及验收判据",
+            "references": [
+              "CHECKLIST",
+              "CHECK_STATE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PREPARE",
+      "name": "整理复算输入",
+      "type": "model",
+      "color": "#245C69",
+      "x": 588,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "PREPARE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "整理复算输入",
+              "name": "PREPARE",
+              "id": "PREPARE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "PREPARE",
+              "modelId": "PREPARE",
+              "isCollapse": false,
+              "x": 588,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "测点映射、初温和阈值",
+            "references": [
+              "PREPARE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "TIMESERIES",
+      "name": "时序事件定位",
+      "type": "model",
+      "color": "#245C69",
+      "x": 852,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "TIMESERIES",
+            "model": {
+              "module": "sys",
+              "modelTitle": "时序事件定位",
+              "name": "TIMESERIES",
+              "id": "TIMESERIES",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "TIMESERIES",
+              "modelId": "TIMESERIES",
+              "isCollapse": false,
+              "x": 852,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "穿越插值与控制时刻取值",
+            "references": [
+              "TIMESERIES"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "ACCEPT",
+      "name": "数值验收",
+      "type": "model",
+      "color": "#245C69",
+      "x": 1116,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "ACCEPT",
+            "model": {
+              "module": "sys",
+              "modelTitle": "数值验收",
+              "name": "ACCEPT",
+              "id": "ACCEPT",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "ACCEPT",
+              "modelId": "ACCEPT",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "误差、验收限和不确定度",
+            "references": [
+              "ACCEPT_INPUT",
+              "ACCEPT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "SOLVE",
+      "name": "形成审查草稿",
+      "type": "model",
+      "color": "#245C69",
+      "x": 1116,
+      "y": 327,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "SOLVE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "形成审查草稿",
+              "name": "SOLVE",
+              "id": "SOLVE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "SOLVE",
+              "modelId": "SOLVE",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 327
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "验证、归因、认证与处置",
+            "references": [
+              "SOLVE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "ENTITY",
+      "name": "实体与来源审计",
+      "type": "model",
+      "color": "#245C69",
+      "x": 852,
+      "y": 327,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "ENTITY",
+            "model": {
+              "module": "sys",
+              "modelTitle": "实体与来源审计",
+              "name": "ENTITY",
+              "id": "ENTITY",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "ENTITY",
+              "modelId": "ENTITY",
+              "isCollapse": false,
+              "x": 852,
+              "y": 327
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "原始行、测点与出处",
+            "references": [
+              "ENTITY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "AUDIT",
+      "name": "独立归因审校",
+      "type": "model",
+      "color": "#245C69",
+      "x": 588,
+      "y": 327,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "AUDIT",
+            "model": {
+              "module": "sys",
+              "modelTitle": "独立归因审校",
+              "name": "AUDIT",
+              "id": "AUDIT",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "AUDIT",
+              "modelId": "AUDIT",
+              "isCollapse": false,
+              "x": 588,
+              "y": 327
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "保留有效结果，定位缺口",
+            "references": [
+              "AUDIT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CONTENT",
+      "name": "交付前内容核对",
+      "type": "model",
+      "color": "#5B578E",
+      "x": 324,
+      "y": 327,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "CONTENT",
+            "model": {
+              "module": "sys",
+              "modelTitle": "交付前内容核对",
+              "name": "CONTENT",
+              "id": "CONTENT",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "CONTENT",
+              "modelId": "CONTENT",
+              "isCollapse": false,
+              "x": 324,
+              "y": 327
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "传热归因、偏差方向、温升",
+            "references": [
+              "CONTENT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "GATE",
+      "name": "证据门禁",
+      "type": "model",
+      "color": "#5B578E",
+      "x": 60,
+      "y": 327,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "GATE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "证据门禁",
+              "name": "GATE",
+              "id": "GATE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "GATE",
+              "modelId": "GATE",
+              "isCollapse": false,
+              "x": 60,
+              "y": 327
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "按条目回修或保留待核",
+            "references": [
+              "GATE",
+              "ROUTE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "REPAIR",
+      "name": "定向补证",
+      "type": "model",
+      "color": "#936019",
+      "x": 60,
+      "y": 506,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "REPAIR",
+            "model": {
+              "module": "sys",
+              "modelTitle": "定向补证",
+              "name": "REPAIR",
+              "id": "REPAIR",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "REPAIR",
+              "modelId": "REPAIR",
+              "isCollapse": false,
+              "x": 60,
+              "y": 506
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "保留黑板，按条目回修",
+            "references": [
+              "REPAIR_EVIDENCE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "HOLD",
+      "name": "附上待核说明",
+      "type": "model",
+      "color": "#5B578E",
+      "x": 324,
+      "y": 506,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "HOLD",
+            "model": {
+              "module": "sys",
+              "modelTitle": "附上待核说明",
+              "name": "HOLD",
+              "id": "HOLD",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "HOLD",
+              "modelId": "HOLD",
+              "isCollapse": false,
+              "x": 324,
+              "y": 506
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "保留已核对的工程结果",
+            "references": [
+              "HOLD"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "DELIVER",
+      "name": "生成并回读 Word",
+      "type": "model",
+      "color": "#327354",
+      "x": 588,
+      "y": 506,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "DELIVER",
+            "model": {
+              "module": "sys",
+              "modelTitle": "生成并回读 Word",
+              "name": "DELIVER",
+              "id": "DELIVER",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "DELIVER",
+              "modelId": "DELIVER",
+              "isCollapse": false,
+              "x": 588,
+              "y": 506
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "验证备忘录和 Bianca 段落",
+            "references": [
+              "DELIVER"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "FINISH",
+      "name": "保存最终黑板",
+      "type": "model",
+      "color": "#327354",
+      "x": 1116,
+      "y": 506,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "FINISH",
+            "model": {
+              "module": "sys",
+              "modelTitle": "保存最终黑板",
+              "name": "FINISH",
+              "id": "FINISH",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "FINISH",
+              "modelId": "FINISH",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 506
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "记录结论、轨迹与产物",
+            "references": [
+              "FINISH"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PAUSE",
+      "name": "暂停或返回待核",
+      "type": "model",
+      "color": "#825468",
+      "x": 60,
+      "y": 669,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "PAUSE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "暂停或返回待核",
+              "name": "PAUSE",
+              "id": "PAUSE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "PAUSE",
+              "modelId": "PAUSE",
+              "isCollapse": false,
+              "x": 60,
+              "y": 669
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "保存通信或清单缺口",
+            "references": [
+              "CHECK_STATE",
+              "ROUTE",
+              "FINISH"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "fire-r0",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 268,
+          "y": 185.0
+        },
+        {
+          "x": 324,
+          "y": 185.0
+        }
+      ],
+      "fromElementId": "RECON",
+      "toElementId": "CHECKLIST",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r0",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r0",
+              "relationName": "fire-r0",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "RECON",
+              "modelRelatedId": "CHECKLIST",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r0",
+              "relationId": "fire-r0",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r1",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 532,
+          "y": 185.0
+        },
+        {
+          "x": 588,
+          "y": 185.0
+        }
+      ],
+      "fromElementId": "CHECKLIST",
+      "toElementId": "PREPARE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r1",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r1",
+              "relationName": "fire-r1",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "CHECKLIST",
+              "modelRelatedId": "PREPARE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r1",
+              "relationId": "fire-r1",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r2",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 796,
+          "y": 185.0
+        },
+        {
+          "x": 852,
+          "y": 185.0
+        }
+      ],
+      "fromElementId": "PREPARE",
+      "toElementId": "TIMESERIES",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r2",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r2",
+              "relationName": "fire-r2",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "PREPARE",
+              "modelRelatedId": "TIMESERIES",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r2",
+              "relationId": "fire-r2",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r3",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 1060,
+          "y": 185.0
+        },
+        {
+          "x": 1116,
+          "y": 185.0
+        }
+      ],
+      "fromElementId": "TIMESERIES",
+      "toElementId": "ACCEPT",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r3",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r3",
+              "relationName": "fire-r3",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "TIMESERIES",
+              "modelRelatedId": "ACCEPT",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r3",
+              "relationId": "fire-r3",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r4",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 1220.0,
+          "y": 220
+        },
+        {
+          "x": 1220.0,
+          "y": 327
+        }
+      ],
+      "fromElementId": "ACCEPT",
+      "toElementId": "SOLVE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r4",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r4",
+              "relationName": "fire-r4",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "ACCEPT",
+              "modelRelatedId": "SOLVE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r4",
+              "relationId": "fire-r4",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r5",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 1116,
+          "y": 362.0
+        },
+        {
+          "x": 1060,
+          "y": 362.0
+        }
+      ],
+      "fromElementId": "SOLVE",
+      "toElementId": "ENTITY",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r5",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r5",
+              "relationName": "fire-r5",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "SOLVE",
+              "modelRelatedId": "ENTITY",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r5",
+              "relationId": "fire-r5",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r6",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 852,
+          "y": 362.0
+        },
+        {
+          "x": 796,
+          "y": 362.0
+        }
+      ],
+      "fromElementId": "ENTITY",
+      "toElementId": "AUDIT",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r6",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r6",
+              "relationName": "fire-r6",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "ENTITY",
+              "modelRelatedId": "AUDIT",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r6",
+              "relationId": "fire-r6",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r7",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 588,
+          "y": 362.0
+        },
+        {
+          "x": 532,
+          "y": 362.0
+        }
+      ],
+      "fromElementId": "AUDIT",
+      "toElementId": "CONTENT",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r7",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r7",
+              "relationName": "fire-r7",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "AUDIT",
+              "modelRelatedId": "CONTENT",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r7",
+              "relationId": "fire-r7",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r8",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 324,
+          "y": 362.0
+        },
+        {
+          "x": 268,
+          "y": 362.0
+        }
+      ],
+      "fromElementId": "CONTENT",
+      "toElementId": "GATE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r8",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r8",
+              "relationName": "fire-r8",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "CONTENT",
+              "modelRelatedId": "GATE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r8",
+              "relationId": "fire-r8",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r9",
+      "name": "有可修复条目",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 164.0,
+          "y": 397
+        },
+        {
+          "x": 164.0,
+          "y": 506
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "REPAIR",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r9",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r9",
+              "relationName": "fire-r9",
+              "relationTitle": "有可修复条目",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "REPAIR",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r9",
+              "relationId": "fire-r9",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r10",
+      "name": "补证后重审修订稿",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 164.0,
+          "y": 576
+        },
+        {
+          "x": 164,
+          "y": 619
+        },
+        {
+          "x": 1362,
+          "y": 619
+        },
+        {
+          "x": 1362,
+          "y": 362
+        },
+        {
+          "x": 1324,
+          "y": 362.0
+        }
+      ],
+      "fromElementId": "REPAIR",
+      "toElementId": "SOLVE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r10",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r10",
+              "relationName": "fire-r10",
+              "relationTitle": "补证后重审修订稿",
+              "relationType": "ONE2ONE",
+              "modelMainId": "REPAIR",
+              "modelRelatedId": "SOLVE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r10",
+              "relationId": "fire-r10",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r11",
+      "name": "证据仍不足",
+      "type": "relation",
+      "color": "#5B578E",
+      "points": [
+        {
+          "x": 164.0,
+          "y": 397
+        },
+        {
+          "x": 164,
+          "y": 469
+        },
+        {
+          "x": 428,
+          "y": 469
+        },
+        {
+          "x": 428.0,
+          "y": 506
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "HOLD",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r11",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r11",
+              "relationName": "fire-r11",
+              "relationTitle": "证据仍不足",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "HOLD",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r11",
+              "relationId": "fire-r11",
+              "color": "#5B578E",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r12",
+      "name": "通过或达到回修上限",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 164.0,
+          "y": 327
+        },
+        {
+          "x": 164,
+          "y": 302
+        },
+        {
+          "x": 46,
+          "y": 302
+        },
+        {
+          "x": 46,
+          "y": 414
+        },
+        {
+          "x": 692,
+          "y": 414
+        },
+        {
+          "x": 692.0,
+          "y": 506
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "DELIVER",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r12",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r12",
+              "relationName": "fire-r12",
+              "relationTitle": "通过或达到回修上限",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "DELIVER",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r12",
+              "relationId": "fire-r12",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r13",
+      "name": "",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 532,
+          "y": 541.0
+        },
+        {
+          "x": 588,
+          "y": 541.0
+        }
+      ],
+      "fromElementId": "HOLD",
+      "toElementId": "DELIVER",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r13",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r13",
+              "relationName": "fire-r13",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "HOLD",
+              "modelRelatedId": "DELIVER",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r13",
+              "relationId": "fire-r13",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r14",
+      "name": "",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 796,
+          "y": 541.0
+        },
+        {
+          "x": 1116,
+          "y": 541.0
+        }
+      ],
+      "fromElementId": "DELIVER",
+      "toElementId": "FINISH",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r14",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r14",
+              "relationName": "fire-r14",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "DELIVER",
+              "modelRelatedId": "FINISH",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r14",
+              "relationId": "fire-r14",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r15",
+      "name": "",
+      "type": "relation",
+      "color": "#825468",
+      "points": [
+        {
+          "x": 428.0,
+          "y": 220
+        },
+        {
+          "x": 428,
+          "y": 244
+        },
+        {
+          "x": 37,
+          "y": 244
+        },
+        {
+          "x": 37,
+          "y": 704
+        },
+        {
+          "x": 60,
+          "y": 704.0
+        }
+      ],
+      "fromElementId": "CHECKLIST",
+      "toElementId": "PAUSE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r15",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r15",
+              "relationName": "fire-r15",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "CHECKLIST",
+              "modelRelatedId": "PAUSE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r15",
+              "relationId": "fire-r15",
+              "color": "#825468",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r16",
+      "name": "",
+      "type": "relation",
+      "color": "#825468",
+      "points": [
+        {
+          "x": 60,
+          "y": 362.0
+        },
+        {
+          "x": 49,
+          "y": 362
+        },
+        {
+          "x": 49,
+          "y": 646
+        },
+        {
+          "x": 164,
+          "y": 646
+        },
+        {
+          "x": 164.0,
+          "y": 669
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "PAUSE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r16",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r16",
+              "relationName": "fire-r16",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "PAUSE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r16",
+              "relationId": "fire-r16",
+              "color": "#825468",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fire-r17",
+      "name": "",
+      "type": "relation",
+      "color": "#825468",
+      "points": [
+        {
+          "x": 268,
+          "y": 704.0
+        },
+        {
+          "x": 1220,
+          "y": 704
+        },
+        {
+          "x": 1220.0,
+          "y": 576
+        }
+      ],
+      "fromElementId": "PAUSE",
+      "toElementId": "FINISH",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "fire-r17",
+            "thirdParty": false,
+            "relation": {
+              "id": "fire-r17",
+              "relationName": "fire-r17",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "PAUSE",
+              "modelRelatedId": "FINISH",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "fire-r17",
+              "relationId": "fire-r17",
+              "color": "#825468",
+              "points": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

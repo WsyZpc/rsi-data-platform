@@ -1,0 +1,851 @@
+{
+  "id": "site",
+  "elements": [
+    {
+      "id": "CANDIDATE",
+      "name": "加载 IFC 候选",
+      "type": "model",
+      "color": "#245C69",
+      "x": 60,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "CANDIDATE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "加载 IFC 候选",
+              "name": "CANDIDATE",
+              "id": "CANDIDATE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "CANDIDATE",
+              "modelId": "CANDIDATE",
+              "isCollapse": false,
+              "x": 60,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "文件路径与场地契约",
+            "references": []
+          }
+        }
+      }
+    },
+    {
+      "id": "READ_BACK",
+      "name": "IFC 契约回读",
+      "type": "model",
+      "color": "#245C69",
+      "x": 324,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "READ_BACK",
+            "model": {
+              "module": "sys",
+              "modelTitle": "IFC 契约回读",
+              "name": "READ_BACK",
+              "id": "READ_BACK",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "READ_BACK",
+              "modelId": "READ_BACK",
+              "isCollapse": false,
+              "x": 324,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "逐栋读取实体、楼层、几何",
+            "references": [
+              "READ_BACK"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "GATE",
+      "name": "结果仲裁",
+      "type": "model",
+      "color": "#5B578E",
+      "x": 588,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "GATE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "结果仲裁",
+              "name": "GATE",
+              "id": "GATE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "GATE",
+              "modelId": "GATE",
+              "isCollapse": false,
+              "x": 588,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "检查结果与返修预算",
+            "references": [
+              "GATE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "EXTRACTED",
+      "name": "回读通过",
+      "type": "model",
+      "color": "#327354",
+      "x": 852,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "EXTRACTED",
+            "model": {
+              "module": "sys",
+              "modelTitle": "回读通过",
+              "name": "EXTRACTED",
+              "id": "EXTRACTED",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "EXTRACTED",
+              "modelId": "EXTRACTED",
+              "isCollapse": false,
+              "x": 852,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "输出建筑、道路和供电图",
+            "references": []
+          }
+        }
+      }
+    },
+    {
+      "id": "GRADER",
+      "name": "本地原评分器",
+      "type": "model",
+      "color": "#327354",
+      "x": 1116,
+      "y": 150,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "GRADER",
+            "model": {
+              "module": "sys",
+              "modelTitle": "本地原评分器",
+              "name": "GRADER",
+              "id": "GRADER",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "GRADER",
+              "modelId": "GRADER",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 150
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "结构 → 几何 → 工程约束",
+            "references": []
+          }
+        }
+      }
+    },
+    {
+      "id": "REPAIR",
+      "name": "修正 IFC 后重提",
+      "type": "model",
+      "color": "#936019",
+      "x": 324,
+      "y": 318,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "REPAIR",
+            "model": {
+              "module": "sys",
+              "modelTitle": "修正 IFC 后重提",
+              "name": "REPAIR",
+              "id": "REPAIR",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "REPAIR",
+              "modelId": "REPAIR",
+              "isCollapse": false,
+              "x": 324,
+              "y": 318
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "按实体和字段定位问题",
+            "references": []
+          }
+        }
+      }
+    },
+    {
+      "id": "STOP",
+      "name": "保留未通过记录",
+      "type": "model",
+      "color": "#825468",
+      "x": 588,
+      "y": 318,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "STOP",
+            "model": {
+              "module": "sys",
+              "modelTitle": "保留未通过记录",
+              "name": "STOP",
+              "id": "STOP",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "STOP",
+              "modelId": "STOP",
+              "isCollapse": false,
+              "x": 588,
+              "y": 318
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "达到重试上限或证据待核",
+            "references": []
+          }
+        }
+      }
+    },
+    {
+      "id": "GEOMETRY",
+      "name": "布局与线路修正",
+      "type": "model",
+      "color": "#936019",
+      "x": 852,
+      "y": 318,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "GEOMETRY",
+            "model": {
+              "module": "sys",
+              "modelTitle": "布局与线路修正",
+              "name": "GEOMETRY",
+              "id": "GEOMETRY",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "GEOMETRY",
+              "modelId": "GEOMETRY",
+              "isCollapse": false,
+              "x": 852,
+              "y": 318
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "建筑重叠、面积、道路穿越",
+            "references": []
+          }
+        }
+      }
+    },
+    {
+      "id": "CONSTRAINTS",
+      "name": "17 项约束评估",
+      "type": "model",
+      "color": "#327354",
+      "x": 1116,
+      "y": 318,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "CONSTRAINTS",
+            "model": {
+              "module": "sys",
+              "modelTitle": "17 项约束评估",
+              "name": "CONSTRAINTS",
+              "id": "CONSTRAINTS",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "CONSTRAINTS",
+              "modelId": "CONSTRAINTS",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 318
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "已满足 11 项，得分 0.324",
+            "references": []
+          }
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "site-r0",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 268,
+          "y": 185.0
+        },
+        {
+          "x": 324,
+          "y": 185.0
+        }
+      ],
+      "fromElementId": "CANDIDATE",
+      "toElementId": "READ_BACK",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r0",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r0",
+              "relationName": "site-r0",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "CANDIDATE",
+              "modelRelatedId": "READ_BACK",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r0",
+              "relationId": "site-r0",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "site-r1",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 532,
+          "y": 185.0
+        },
+        {
+          "x": 588,
+          "y": 185.0
+        }
+      ],
+      "fromElementId": "READ_BACK",
+      "toElementId": "GATE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r1",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r1",
+              "relationName": "site-r1",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "READ_BACK",
+              "modelRelatedId": "GATE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r1",
+              "relationId": "site-r1",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "site-r2",
+      "name": "",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 796,
+          "y": 185.0
+        },
+        {
+          "x": 852,
+          "y": 185.0
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "EXTRACTED",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r2",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r2",
+              "relationName": "site-r2",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "EXTRACTED",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r2",
+              "relationId": "site-r2",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "site-r3",
+      "name": "",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 1060,
+          "y": 185.0
+        },
+        {
+          "x": 1116,
+          "y": 185.0
+        }
+      ],
+      "fromElementId": "EXTRACTED",
+      "toElementId": "GRADER",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r3",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r3",
+              "relationName": "site-r3",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "EXTRACTED",
+              "modelRelatedId": "GRADER",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r3",
+              "relationId": "site-r3",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "site-r4",
+      "name": "回读失败，允许返修",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 692.0,
+          "y": 220
+        },
+        {
+          "x": 692,
+          "y": 265
+        },
+        {
+          "x": 428,
+          "y": 265
+        },
+        {
+          "x": 428.0,
+          "y": 318
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "REPAIR",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r4",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r4",
+              "relationName": "site-r4",
+              "relationTitle": "回读失败，允许返修",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "REPAIR",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r4",
+              "relationId": "site-r4",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "site-r5",
+      "name": "重新回读",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 324,
+          "y": 353.0
+        },
+        {
+          "x": 164,
+          "y": 353
+        },
+        {
+          "x": 164.0,
+          "y": 220
+        }
+      ],
+      "fromElementId": "REPAIR",
+      "toElementId": "CANDIDATE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r5",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r5",
+              "relationName": "site-r5",
+              "relationTitle": "重新回读",
+              "relationType": "ONE2ONE",
+              "modelMainId": "REPAIR",
+              "modelRelatedId": "CANDIDATE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r5",
+              "relationId": "site-r5",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "site-r6",
+      "name": "停止回流",
+      "type": "relation",
+      "color": "#825468",
+      "points": [
+        {
+          "x": 692.0,
+          "y": 220
+        },
+        {
+          "x": 692.0,
+          "y": 318
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "STOP",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r6",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r6",
+              "relationName": "site-r6",
+              "relationTitle": "停止回流",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "STOP",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r6",
+              "relationId": "site-r6",
+              "color": "#825468",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "site-r7",
+      "name": "几何层未通过",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 1220.0,
+          "y": 220
+        },
+        {
+          "x": 1220,
+          "y": 264
+        },
+        {
+          "x": 956,
+          "y": 264
+        },
+        {
+          "x": 956.0,
+          "y": 318
+        }
+      ],
+      "fromElementId": "GRADER",
+      "toElementId": "GEOMETRY",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r7",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r7",
+              "relationName": "site-r7",
+              "relationTitle": "几何层未通过",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GRADER",
+              "modelRelatedId": "GEOMETRY",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r7",
+              "relationId": "site-r7",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "site-r8",
+      "name": "修正后重新提交 IFC",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 956.0,
+          "y": 388
+        },
+        {
+          "x": 956,
+          "y": 472
+        },
+        {
+          "x": 38,
+          "y": 472
+        },
+        {
+          "x": 38,
+          "y": 185
+        },
+        {
+          "x": 60,
+          "y": 185.0
+        }
+      ],
+      "fromElementId": "GEOMETRY",
+      "toElementId": "CANDIDATE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r8",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r8",
+              "relationName": "site-r8",
+              "relationTitle": "修正后重新提交 IFC",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GEOMETRY",
+              "modelRelatedId": "CANDIDATE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r8",
+              "relationId": "site-r8",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "site-r9",
+      "name": "通过几何层",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 1220.0,
+          "y": 220
+        },
+        {
+          "x": 1220.0,
+          "y": 318
+        }
+      ],
+      "fromElementId": "GRADER",
+      "toElementId": "CONSTRAINTS",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "site-r9",
+            "thirdParty": false,
+            "relation": {
+              "id": "site-r9",
+              "relationName": "site-r9",
+              "relationTitle": "通过几何层",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GRADER",
+              "modelRelatedId": "CONSTRAINTS",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "site-r9",
+              "relationId": "site-r9",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}

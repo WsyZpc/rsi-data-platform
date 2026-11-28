@@ -1,0 +1,9 @@
+.page { min-height: 100vh; background: #f9faf7; color: #203738; font-family: Arial, "Microsoft YaHei", sans-serif; }
+.header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 14px 3vw; border-bottom: 1px solid #cbd5d2; }
+.header h1 { font-weight: 650; font-size: 21px; margin-right: auto; }
+.header nav { display: flex; flex-wrap: wrap; gap: 3px; }
+.header button, .header a { cursor: pointer; font-size: 15px; padding: 7px 12px; border-radius: 5px; }
+.header button[aria-pressed=true] { background: #245c69; color: white; }
+.header button:hover, .header a:hover { text-decoration: underline; }
+.overview img { width: 100%; max-width: 1540px; margin: auto; display: block; }
+.canvas { position: relative; height: calc(100dvh - 75px); min-height: 550px; overflow: hidden; background: white; }

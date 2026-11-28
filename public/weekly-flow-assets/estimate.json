@@ -1,0 +1,1026 @@
+{
+  "id": "estimate",
+  "elements": [
+    {
+      "id": "RECON",
+      "name": "工作区扫描",
+      "type": "model",
+      "color": "#245C69",
+      "x": 60,
+      "y": 168,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "RECON",
+            "model": {
+              "module": "sys",
+              "modelTitle": "工作区扫描",
+              "name": "RECON",
+              "id": "RECON",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "RECON",
+              "modelId": "RECON",
+              "isCollapse": false,
+              "x": 60,
+              "y": 168
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "锁定项目材料与当前版本",
+            "references": [
+              "INIT",
+              "RECON"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CHECKLIST",
+      "name": "提取必查项",
+      "type": "model",
+      "color": "#245C69",
+      "x": 324,
+      "y": 168,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "CHECKLIST",
+            "model": {
+              "module": "sys",
+              "modelTitle": "提取必查项",
+              "name": "CHECKLIST",
+              "id": "CHECKLIST",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "CHECKLIST",
+              "modelId": "CHECKLIST",
+              "isCollapse": false,
+              "x": 324,
+              "y": 168
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "编号、出处与验收条件",
+            "references": [
+              "CHECKLIST"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PREPARE",
+      "name": "读取原表与价目表",
+      "type": "model",
+      "color": "#245C69",
+      "x": 588,
+      "y": 168,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "PREPARE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "读取原表与价目表",
+              "name": "PREPARE",
+              "id": "PREPARE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "PREPARE",
+              "modelId": "PREPARE",
+              "isCollapse": false,
+              "x": 588,
+              "y": 168
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "生成带单位的复算操作数",
+            "references": [
+              "PREPARE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "INVENTORY",
+      "name": "盘点图纸项目",
+      "type": "model",
+      "color": "#245C69",
+      "x": 852,
+      "y": 168,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "INVENTORY",
+            "model": {
+              "module": "sys",
+              "modelTitle": "盘点图纸项目",
+              "name": "INVENTORY",
+              "id": "INVENTORY",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "INVENTORY",
+              "modelId": "INVENTORY",
+              "isCollapse": false,
+              "x": 852,
+              "y": 168
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "核对 C-6、C-8、C-9",
+            "references": [
+              "INVENTORY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "MAP",
+      "name": "逐行匹配",
+      "type": "model",
+      "color": "#245C69",
+      "x": 1116,
+      "y": 168,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "MAP",
+            "model": {
+              "module": "sys",
+              "modelTitle": "逐行匹配",
+              "name": "MAP",
+              "id": "MAP",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "MAP",
+              "modelId": "MAP",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 168
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "原清单与图纸项目双向核对",
+            "references": [
+              "MAP"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "CALC",
+      "name": "确定性复算",
+      "type": "model",
+      "color": "#245C69",
+      "x": 1116,
+      "y": 362,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "CALC",
+            "model": {
+              "module": "sys",
+              "modelTitle": "确定性复算",
+              "name": "CALC",
+              "id": "CALC",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "CALC",
+              "modelId": "CALC",
+              "isCollapse": false,
+              "x": 1116,
+              "y": 362
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "数量、单价、小计、保函",
+            "references": [
+              "CALC"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "GATE",
+      "name": "裁决与分支",
+      "type": "model",
+      "color": "#5B578E",
+      "x": 852,
+      "y": 362,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "GATE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "裁决与分支",
+              "name": "GATE",
+              "id": "GATE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "GATE",
+              "modelId": "GATE",
+              "isCollapse": false,
+              "x": 852,
+              "y": 362
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "至多一次局部修订",
+            "references": [
+              "GATE",
+              "ROUTE"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "EXPORT",
+      "name": "导出签字备忘录",
+      "type": "model",
+      "color": "#327354",
+      "x": 588,
+      "y": 362,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "EXPORT",
+            "model": {
+              "module": "sys",
+              "modelTitle": "导出签字备忘录",
+              "name": "EXPORT",
+              "id": "EXPORT",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "EXPORT",
+              "modelId": "EXPORT",
+              "isCollapse": false,
+              "x": 588,
+              "y": 362
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "通过或暂缓，写明依据",
+            "references": [
+              "EXPORT"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "VERIFY",
+      "name": "回读 Word",
+      "type": "model",
+      "color": "#327354",
+      "x": 324,
+      "y": 362,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "VERIFY",
+            "model": {
+              "module": "sys",
+              "modelTitle": "回读 Word",
+              "name": "VERIFY",
+              "id": "VERIFY",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "VERIFY",
+              "modelId": "VERIFY",
+              "isCollapse": false,
+              "x": 324,
+              "y": 362
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "复核金额、签收人和日期",
+            "references": [
+              "VERIFY"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "FINISH",
+      "name": "记录最终状态",
+      "type": "model",
+      "color": "#327354",
+      "x": 60,
+      "y": 362,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "FINISH",
+            "model": {
+              "module": "sys",
+              "modelTitle": "记录最终状态",
+              "name": "FINISH",
+              "id": "FINISH",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "FINISH",
+              "modelId": "FINISH",
+              "isCollapse": false,
+              "x": 60,
+              "y": 362
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "黑板、耗时与产物路径",
+            "references": [
+              "FINISH"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "PAUSE",
+      "name": "通信暂停",
+      "type": "model",
+      "color": "#825468",
+      "x": 852,
+      "y": 603,
+      "select": false,
+      "locked": false,
+      "pendant": {
+        "data": {
+          "type": "model",
+          "detail": {
+            "id": "PAUSE",
+            "model": {
+              "module": "sys",
+              "modelTitle": "通信暂停",
+              "name": "PAUSE",
+              "id": "PAUSE",
+              "pk": [],
+              "fields": []
+            },
+            "component": {
+              "id": "PAUSE",
+              "modelId": "PAUSE",
+              "isCollapse": false,
+              "x": 852,
+              "y": 603
+            },
+            "fields": [],
+            "familyId": "ple.weekly",
+            "thirdParty": false,
+            "size": {
+              "width": 208,
+              "height": 70
+            },
+            "description": "保存失败节点的输入快照",
+            "references": [
+              "ROUTE",
+              "FINISH"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "estimate-r0",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 268,
+          "y": 203.0
+        },
+        {
+          "x": 324,
+          "y": 203.0
+        }
+      ],
+      "fromElementId": "RECON",
+      "toElementId": "CHECKLIST",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r0",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r0",
+              "relationName": "estimate-r0",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "RECON",
+              "modelRelatedId": "CHECKLIST",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r0",
+              "relationId": "estimate-r0",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r1",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 532,
+          "y": 203.0
+        },
+        {
+          "x": 588,
+          "y": 203.0
+        }
+      ],
+      "fromElementId": "CHECKLIST",
+      "toElementId": "PREPARE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r1",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r1",
+              "relationName": "estimate-r1",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "CHECKLIST",
+              "modelRelatedId": "PREPARE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r1",
+              "relationId": "estimate-r1",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r2",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 796,
+          "y": 203.0
+        },
+        {
+          "x": 852,
+          "y": 203.0
+        }
+      ],
+      "fromElementId": "PREPARE",
+      "toElementId": "INVENTORY",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r2",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r2",
+              "relationName": "estimate-r2",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "PREPARE",
+              "modelRelatedId": "INVENTORY",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r2",
+              "relationId": "estimate-r2",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r3",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 1060,
+          "y": 203.0
+        },
+        {
+          "x": 1116,
+          "y": 203.0
+        }
+      ],
+      "fromElementId": "INVENTORY",
+      "toElementId": "MAP",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r3",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r3",
+              "relationName": "estimate-r3",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "INVENTORY",
+              "modelRelatedId": "MAP",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r3",
+              "relationId": "estimate-r3",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r4",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 1220.0,
+          "y": 238
+        },
+        {
+          "x": 1220.0,
+          "y": 362
+        }
+      ],
+      "fromElementId": "MAP",
+      "toElementId": "CALC",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r4",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r4",
+              "relationName": "estimate-r4",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "MAP",
+              "modelRelatedId": "CALC",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r4",
+              "relationId": "estimate-r4",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r5",
+      "name": "",
+      "type": "relation",
+      "color": "#245C69",
+      "points": [
+        {
+          "x": 1116,
+          "y": 397.0
+        },
+        {
+          "x": 1060,
+          "y": 397.0
+        }
+      ],
+      "fromElementId": "CALC",
+      "toElementId": "GATE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r5",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r5",
+              "relationName": "estimate-r5",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "CALC",
+              "modelRelatedId": "GATE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r5",
+              "relationId": "estimate-r5",
+              "color": "#245C69",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r6",
+      "name": "",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 852,
+          "y": 397.0
+        },
+        {
+          "x": 796,
+          "y": 397.0
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "EXPORT",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r6",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r6",
+              "relationName": "estimate-r6",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "EXPORT",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r6",
+              "relationId": "estimate-r6",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r7",
+      "name": "",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 588,
+          "y": 397.0
+        },
+        {
+          "x": 532,
+          "y": 397.0
+        }
+      ],
+      "fromElementId": "EXPORT",
+      "toElementId": "VERIFY",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r7",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r7",
+              "relationName": "estimate-r7",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "EXPORT",
+              "modelRelatedId": "VERIFY",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r7",
+              "relationId": "estimate-r7",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r8",
+      "name": "",
+      "type": "relation",
+      "color": "#327354",
+      "points": [
+        {
+          "x": 324,
+          "y": 397.0
+        },
+        {
+          "x": 268,
+          "y": 397.0
+        }
+      ],
+      "fromElementId": "VERIFY",
+      "toElementId": "FINISH",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r8",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r8",
+              "relationName": "estimate-r8",
+              "relationTitle": "",
+              "relationType": "ONE2ONE",
+              "modelMainId": "VERIFY",
+              "modelRelatedId": "FINISH",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r8",
+              "relationId": "estimate-r8",
+              "color": "#327354",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r9",
+      "name": "仅修订待核行",
+      "type": "relation",
+      "color": "#936019",
+      "points": [
+        {
+          "x": 956.0,
+          "y": 362
+        },
+        {
+          "x": 956,
+          "y": 291
+        },
+        {
+          "x": 1092,
+          "y": 291
+        },
+        {
+          "x": 1092,
+          "y": 203
+        },
+        {
+          "x": 1116,
+          "y": 203.0
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "MAP",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r9",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r9",
+              "relationName": "estimate-r9",
+              "relationTitle": "仅修订待核行",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "MAP",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r9",
+              "relationId": "estimate-r9",
+              "color": "#936019",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r10",
+      "name": "通信重试后仍失败",
+      "type": "relation",
+      "color": "#825468",
+      "points": [
+        {
+          "x": 956.0,
+          "y": 432
+        },
+        {
+          "x": 956.0,
+          "y": 603
+        }
+      ],
+      "fromElementId": "GATE",
+      "toElementId": "PAUSE",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r10",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r10",
+              "relationName": "estimate-r10",
+              "relationTitle": "通信重试后仍失败",
+              "relationType": "ONE2ONE",
+              "modelMainId": "GATE",
+              "modelRelatedId": "PAUSE",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r10",
+              "relationId": "estimate-r10",
+              "color": "#825468",
+              "points": []
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "estimate-r11",
+      "name": "保留断点并结束本次请求",
+      "type": "relation",
+      "color": "#825468",
+      "points": [
+        {
+          "x": 852,
+          "y": 638.0
+        },
+        {
+          "x": 164,
+          "y": 638
+        },
+        {
+          "x": 164.0,
+          "y": 432
+        }
+      ],
+      "fromElementId": "PAUSE",
+      "toElementId": "FINISH",
+      "pendant": {
+        "data": {
+          "type": "relation",
+          "detail": {
+            "id": "estimate-r11",
+            "thirdParty": false,
+            "relation": {
+              "id": "estimate-r11",
+              "relationName": "estimate-r11",
+              "relationTitle": "保留断点并结束本次请求",
+              "relationType": "ONE2ONE",
+              "modelMainId": "PAUSE",
+              "modelRelatedId": "FINISH",
+              "modelMainKey": [],
+              "modelRelatedKey": []
+            },
+            "link": {
+              "id": "estimate-r11",
+              "relationId": "estimate-r11",
+              "color": "#825468",
+              "points": []
+            }
+          }
+        }
+      }
+    }
+  ]
+}
