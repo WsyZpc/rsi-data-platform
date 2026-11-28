@@ -80,6 +80,7 @@ const reviewStatusLabels: Record<string, string> = {
   EVIDENCE_HOLD: '证据待核',
   TRANSPORT_PAUSED: '通信暂停',
   RETRY_CONFLICT: '待重查冲突',
+  MAX_RETRY_REACHED: '校验未通过／已达到返修上限',
 };
 
 function reviewStatus(status: string) {
@@ -177,9 +178,10 @@ const LoginPage: React.FC<LoginProps> = () => {
   const [results, setResults] = useState<Partial<Record<PleReviewTaskId, PleReviewResult>>>({});
   const [resultOpen, setResultOpen] = useState(false);
   const [feedback, setFeedback] = useState<{ task: string; cases?: PleCaseFeedback[]; error?: string }>();
-  const taskId = workflow.id === 'site' ? null : workflow.id;
-  const score = taskId ? pleReviewTasks[taskId] : null;
-  const result = taskId ? results[taskId] : undefined;
+  const taskId = workflow.id;
+  const score = pleReviewTasks[taskId];
+  const result = results[taskId];
+  const engineering = result?.grading?.state === 'measured' ? result.grading.engineering : null;
   const physicalChecks = result?.physicalChecks ?? [];
   const caseFeedback = feedback?.task === workflow.id ? feedback : null;
 
@@ -283,13 +285,13 @@ const LoginPage: React.FC<LoginProps> = () => {
           ))}
         </div>
         <span className={styles.workflowSummary} aria-live="polite">
-          {score ? (
+          {score.baseline !== null ? (
             <>
               基线 {score.baseline}/{score.possible}
               {score.recorded !== null && ' · 历史本地评分 ' + score.recorded + '/' + score.possible}
               {'（' + score.scoreMethod + '）'}
             </>
-          ) : 'P10 本地回放 · 结构和几何通过 · 约束 11/17 · 得分 0.324'}
+          ) : score.scoreMethod}
           {running && ' · 正在运行并等待评分'}
           {result && !running && (
             <>
@@ -303,8 +305,9 @@ const LoginPage: React.FC<LoginProps> = () => {
           )}
         </span>
         {runError && <span role="alert">{runError}</span>}
+        {taskId === 'site' && <Button type="link" href="/weekly-flows?task=site">查看 P10 全图</Button>}
         <Button type="link" onClick={openResult}>{result && !running ? '查看本次结果' : '查看案例记录'}</Button>
-        {taskId ? <Button
+        <Button
           className={styles.divButton0}
           type="primary"
           loading={running}
@@ -336,9 +339,7 @@ const LoginPage: React.FC<LoginProps> = () => {
           }}
         >
           运行
-        </Button> : (
-          <Button className={styles.divButton0} href="/weekly-flows?task=site">查看 P10 全图</Button>
-        )}
+        </Button>
       </div>
       <VisualDiagram
         // className={styles.divDiv0}
@@ -350,7 +351,7 @@ const LoginPage: React.FC<LoginProps> = () => {
         onCancel={() => setResultOpen(false)}>
         {result && (
           <>
-            <p>流程状态：{reviewStatus(result.status)}</p>
+            <p>{taskId === 'site' ? 'RSI 产物门禁' : '流程状态'}：{reviewStatus(result.status)}</p>
             {result.decisionReason === 'PHYSICAL_REPAIR_NO_PROGRESS' && <p>物理复算没有新增可核验证据，本项保持待核。</p>}
             {result.decisionReason === 'PHYSICAL_RETRY_EXHAUSTED' && <p>物理复算已用完局部重试预算。</p>}
             {result.physicalPatch && (
@@ -383,7 +384,13 @@ const LoginPage: React.FC<LoginProps> = () => {
                 {result.grading.points !== null && result.grading.maximum !== null
                   && '（' + result.grading.points + '/' + result.grading.maximum + ' 分）'}</p>
             ) : <p>本次评分：{result.grading?.message ?? '此轮未记录评分。'}</p>}
+            {engineering?.constraints && (
+              <p>工程约束：{engineering.constraints.satisfied}/{engineering.constraints.total}</p>
+            )}
+            {engineering?.feasible != null && <p>工程可行性：{engineering.feasible ? '可行' : '未达到可行条件'}</p>}
             {result.schemaOk !== null && <p>交付物回读：{result.schemaOk ? '通过' : '未通过'}</p>}
+            {result.ifcCounts && <p>本次生成：{result.ifcCounts.buildings} 个建筑对象，{result.ifcCounts.networks} 条道路与供电线路</p>}
+            {result.artifactError && <p>交付物诊断：{result.artifactError}</p>}
             {result.artifactPath && <p style={{ overflowWrap: 'anywhere' }}>交付物：{result.artifactPath}</p>}
             {result.traceId && <p style={{ overflowWrap: 'anywhere' }}>追踪编号：{result.traceId}</p>}
           </>

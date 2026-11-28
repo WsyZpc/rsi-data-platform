@@ -1,10 +1,12 @@
+import siteSchema from './data-center-site-model.json';
+
 type ReviewTask = {
   taskId: string;
   taskDir: string;
   materials: 'environment/files' | 'environment/filesystem';
-  flow: 'ENTITY_REVIEW' | 'LANDSCAPE_REVIEW' | 'ESTIMATE_REVIEW' | 'FIRE_VALIDATION_REVIEW';
+  flow: 'ENTITY_REVIEW' | 'LANDSCAPE_REVIEW' | 'ESTIMATE_REVIEW' | 'FIRE_VALIDATION_REVIEW' | 'SITE_REVIEW';
   schema: string;
-  baseline: number;
+  baseline: number | null;
   recorded: number | null;
   possible: number;
   scoreMethod: string;
@@ -66,6 +68,17 @@ export const pleReviewTasks = {
     possible: 208,
     scoreMethod: '早期备忘录复评分',
   },
+  site: {
+    taskId: 'data-center-site-model',
+    taskDir: 'data-center-site-model/environment/filesystem/frontier__DCBim__p6_002',
+    materials: 'environment/filesystem',
+    flow: 'SITE_REVIEW',
+    schema: JSON.stringify(siteSchema),
+    baseline: null,
+    recorded: null,
+    possible: 1,
+    scoreMethod: '使用人工布置方案生成并复评',
+  },
 } as const satisfies Record<string, ReviewTask>;
 
 export type PleReviewTaskId = keyof typeof pleReviewTasks;
@@ -90,6 +103,8 @@ export type PleReviewResult = {
   retries: number | null;
   coverage: { covered: number; required: number } | null;
   schemaOk: boolean | null;
+  artifactError: string | null;
+  ifcCounts: { buildings: number; networks: number } | null;
   artifactPath: string | null;
   traceId: string | null;
   decisionReason: string | null;
@@ -99,7 +114,8 @@ export type PleReviewResult = {
 };
 
 export type PleGradingResult =
-  | { state: 'measured'; score: number; points: number | null; maximum: number | null }
+  | { state: 'measured'; score: number; points: number | null; maximum: number | null;
+      engineering?: { feasible: boolean | null; constraints: { satisfied: number; total: number } | null } }
   | { state: 'unmeasured' | 'error' | 'skipped'; message: string };
 
 export type PleReviewRun =

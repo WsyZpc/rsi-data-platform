@@ -120,7 +120,18 @@ async function gradeArtifact(task: string, artifact: string | null, status: stri
     const payload = parseRecord(stdout);
     const score = finite(payload?.score);
     if (payload?.state === 'measured' && score !== null) {
-      return { state: 'measured', score, points: finite(payload.weighted_points), maximum: finite(payload.possible_weighted_points) };
+      const result: PleGradingResult = { state: 'measured', score, points: finite(payload.weighted_points),
+        maximum: finite(payload.possible_weighted_points) };
+      if (task === pleReviewTasks.site.taskId) {
+        const constraints = asRecord(payload.constraints);
+        const satisfied = count(constraints?.satisfied);
+        const total = count(constraints?.total);
+        result.engineering = {
+          feasible: payload.verdict === 'FEASIBLE' ? true : payload.verdict === 'INFEASIBLE' ? false : null,
+          constraints: satisfied !== null && total !== null && total > 0 && satisfied <= total ? { satisfied, total } : null,
+        };
+      }
+      return result;
     }
     if (payload?.state === 'unmeasured' || payload?.state === 'error') {
       return { state: payload.state, message: text(payload.message) ?? '本次评分未得到有效结果。' };
@@ -177,11 +188,16 @@ async function runReview(task: (typeof pleReviewTasks)[PleReviewTaskId], instruc
   const covered = count(fill?.covered) ?? count(metrics?.covered_count);
   const required = count(fill?.required) ?? count(metrics?.required_count);
   const artifactPath = text(board.artifact_path);
+  const ifc = asRecord(skills?.build_site_ifc);
+  const buildings = count(ifc?.buildings);
+  const networks = count(ifc?.networks);
   return {
     status,
     retries: count(board.retry_count),
     coverage: covered !== null && required !== null && required > 0 ? { covered, required } : null,
     schemaOk: artifactPath && typeof board.schema_ok === 'boolean' ? board.schema_ok : null,
+    artifactError: text(board.generation_error) ?? (board.schema_ok === false ? text(board.schema_error) : null),
+    ifcCounts: buildings !== null && networks !== null ? { buildings, networks } : null,
     artifactPath,
     traceId: text(board.trace_id),
     decisionReason: text(parseRecord(board.retry_feedback)?.reason),

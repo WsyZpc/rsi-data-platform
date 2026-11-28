@@ -1,0 +1,53 @@
+{
+  "format": "ifc",
+  "ifc_contract": {
+    "schema": "IFC4",
+    "length_unit": "metre",
+    "layout_pset": "DCD_Layout",
+    "layout_fields": ["LayoutId", "LayoutType", "Phase"],
+    "storeyed_types": ["data_hall"],
+    "floor_area_property": "GrossFloorAreaM2",
+    "phases": [1, 2],
+    "network_pset": "DCD_Networks",
+    "network_types": ["road", "mv_power"],
+    "network_width_types": ["road"],
+    "edge_types": ["vehicle_access", "utility_feed", "power_feed"],
+    "via_types": { "utility_feed": "mv_power", "power_feed": "mv_power" },
+    "required_edge_types": ["utility_feed", "power_feed"]
+  },
+  "site_layout": {
+    "instance": "p6_002",
+    "buildings": [
+      { "id": "DH_P1", "program_id": "DH_P1", "bounds": [28, 22, 118, 72], "base_z": 0, "height": 9 },
+      { "id": "DH_P2_A", "program_id": "DH_P2", "bounds": [24, 201, 114, 251], "base_z": 0, "height": 9 },
+      { "id": "DH_P2_B", "program_id": "DH_P2", "bounds": [191, 201, 281, 251], "base_z": 0, "height": 9 },
+      { "id": "SUB", "program_id": "SUB", "bounds": [235, 171, 275, 196], "base_z": 0, "height": 5 },
+      { "id": "GEN", "program_id": "GEN", "bounds": [147, 18, 172, 38], "base_z": 0, "height": 5 },
+      { "id": "CTP", "program_id": "CTP", "bounds": [282, 171, 302, 211], "base_z": 0, "height": 5 },
+      { "id": "BRM_W", "program_id": "BRM", "bounds": [18, 76, 48, 86], "base_z": 0, "height": 5 },
+      { "id": "BRM_S", "program_id": "BRM", "bounds": [139, 6, 169, 16], "base_z": 0, "height": 5 },
+      { "id": "RET", "program_id": "RET", "bounds": [206, 18, 270, 43], "base_z": -0.3, "height": 0.3 }
+    ],
+    "networks": [
+      { "id": "road_main", "type": "road", "phase": 1, "width_m": 6, "geom": [[180, 0], [180, 50], [180, 184], [231, 184], [231, 166], [278, 166], [278, 184]] },
+      { "id": "mv_util_sub", "type": "mv_power", "phase": 1, "geom": [[320, 195], [275, 186]] },
+      { "id": "mv_sub_dh1", "type": "mv_power", "phase": 1, "geom": [[235, 186], [180, 186], [180, 50], [118, 50]] },
+      { "id": "mv_sub_dh2a", "type": "mv_power", "phase": 2, "geom": [[235, 190], [114, 232]] },
+      { "id": "mv_sub_dh2b", "type": "mv_power", "phase": 2, "geom": [[250, 196], [250, 201]] },
+      { "id": "road_phase1_hall", "type": "road", "phase": 1, "width_m": 6, "geom": [[180, 50], [122, 50]] },
+      { "id": "road_phase2_north", "type": "road", "phase": 2, "width_m": 6, "geom": [[180, 184], [180, 229]] },
+      { "id": "road_phase2_west", "type": "road", "phase": 2, "width_m": 6, "geom": [[180, 229], [118, 229]] },
+      { "id": "road_phase2_east", "type": "road", "phase": 2, "width_m": 6, "geom": [[180, 229], [187, 229]] }
+    ],
+    "edges": [
+      { "u": "GATE", "v": "SUB", "type": "vehicle_access", "via": "road_main" },
+      { "u": "GATE", "v": "DH_P1", "type": "vehicle_access", "via": "road_phase1_hall" },
+      { "u": "GATE", "v": "DH_P2_A", "type": "vehicle_access", "via": "road_phase2_west" },
+      { "u": "GATE", "v": "DH_P2_B", "type": "vehicle_access", "via": "road_phase2_east" },
+      { "u": "utility_entry", "v": "SUB", "type": "utility_feed", "via": "mv_util_sub" },
+      { "u": "SUB", "v": "DH_P1", "type": "power_feed", "via": "mv_sub_dh1" },
+      { "u": "SUB", "v": "DH_P2_A", "type": "power_feed", "via": "mv_sub_dh2a" },
+      { "u": "SUB", "v": "DH_P2_B", "type": "power_feed", "via": "mv_sub_dh2b" }
+    ]
+  }
+}

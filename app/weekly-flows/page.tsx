@@ -14,7 +14,7 @@ const tasks = [
   { id: 'landscape', label: '景观 L4', summary: '提取带出处的必查项，核验条款、树量和报审时序，保留待定条件并回读 Word。' },
   { id: 'estimate', label: '工程估算', summary: '锁定图纸计量和单价，保留已核验记录并回修未决清单行。' },
   { id: 'fire', label: 'E119 火灾验证', summary: '双判据复算、独立归因审校、内容核对和定向返修，通信暂停时保留断点。' },
-  { id: 'site', label: '数据中心 IFC', summary: 'RSI 按契约回读和仲裁；在本地修订 IFC，再分层复评结构、几何与工程约束。' },
+  { id: 'site', label: '数据中心 IFC', summary: '按人工布置方案和题库原始模板生成 IFC，经 RSI 回读和仲裁后提交本地评分。' },
 ];
 const config: VisualCanvasConfig = {
   toolbarConfig: [],
