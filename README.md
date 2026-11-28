@@ -6,23 +6,64 @@
 
 [上游 rsi-flow-visual](https://github.com/ymxiong/rsi-flow-visual/tree/43b8f53) 的 `0.3.12` 构建产物已随前端放在 [vendor/visual-core](vendor/visual-core/)，由 pnpm 锁文件引用。克隆前端后即可直接安装依赖。
 
-## 安装并运行
+## 首次运行
 
-使用 Node 24 和 pnpm 10。从前端根目录执行：
+先按[后端启动指南](https://github.com/WsyZpc/rsi-data-spring-boot/blob/main/README.md#windows-首次启动)在 IDEA 启动后端，确认 [后端 API 文档](http://127.0.0.1:18080/v2/api-docs) 可以打开。前端使用 **Node 24 和 pnpm 10**。下面以 Windows PowerShell 为例，前后端从同一台 Windows 机器读同一份 PLE 题库。
 
-```bash
-nvm use 24
+### 安装依赖并指向后端
+
+若尚未安装 pnpm，可先执行 `npm install --global pnpm@10`。克隆前端并安装依赖。
+
+```powershell
+git clone https://github.com/WsyZpc/rsi-data-platform.git
+cd rsi-data-platform
+node --version
+pnpm --version
 pnpm install --frozen-lockfile
-RSI_BACKEND_ORIGIN=http://127.0.0.1:18080 \
-PLE_TASKS_ROOT="$HOME/ple_harness/data/tasks" \
+```
+
+在前端仓库根目录创建 `.env.local`，将示例题库路径换成自己的路径。
+
+```dotenv
+RSI_BACKEND_ORIGIN=http://127.0.0.1:18080
+PLE_TASKS_ROOT=C:/ple/data/tasks
+```
+
+`RSI_BACKEND_ORIGIN` 填后端服务器的基础地址，HTTP 端口与 IDEA 的 `--server.port` 一致。`PLE_TASKS_ROOT` 指向包含各题 ID 子目录的目录，与后端 `PLE_TASK_ROOT` 对应到同一份数据。模型 Key 由 Java 后端读取。
+
+### 启动页面并确认跑通
+
+```powershell
 pnpm dev
 ```
 
-将 `PLE_TASKS_ROOT` 改为前端进程可读的 PLE 题库路径。`RSI_BACKEND_ORIGIN` 指向前端环境可以访问的 Java 服务，在 [前端页面](http://localhost:3000/) 选择题目并运行。LES、填土、景观、估算和 E119 可从页面发起运行，数据中心 IFC 页展示 P10 画布和历史验证证据。运行模型的 Key 由 IDEA 后端运行配置提供。
+1. 打开 [前端首页](http://localhost:3000/)。如果终端显示其他端口，以终端输出的地址为准。
+2. 首次联调选「LES 网格分辨率 → 运行」。使用本仓库默认配置时，后端按题库原始证据生成 Word，可以在无模型 Key 和无 Docker 的情况下检查交付链路。
+3. 在「查看本次结果」确认本次交付物路径、回读状态和追踪编号，到返回路径打开文件。运行需要模型的题目之前，先在 IDEA 配好自己的模型接口。
 
-## 点击运行后返回本次评分
+当前 `main` 可从页面运行 LES、填土、景观、工程估算和 E119。数据中心 IFC 页可打开 P10 历史证据和流程图。
 
-按后端仓 README 安装固定版本的评分工具和 Docker。启动前端前，在同一终端设置以下变量。
+### 前端在 WSL、后端在 Windows
+
+如果题库按后端指南解压在 WSL 的 Linux 目录，建议在 WSL 中启动前端。安装依赖和 `pnpm dev` 的命令相同。将 `.env.local` 里的 `PLE_TASKS_ROOT` 改为 WSL 绝对路径，例如 `/home/你的WSL用户名/ple-week02/data/tasks`。在 WSL 中用下面的命令确认能访问同一后端。
+
+```bash
+curl --noproxy '*' -fsS http://127.0.0.1:18080/v2/api-docs > /dev/null
+```
+
+如果 Windows 浏览器能打开 API 文档、WSL 的 `curl` 却连不上，将 `RSI_BACKEND_ORIGIN` 改为 WSL 可访问的 Windows 主机地址，保留后端的实际端口。修改 `.env.local` 后重启 `pnpm dev`。
+
+| 页面现象 | 先检查 |
+| --- | --- |
+| 无法读取本地题面或材料 | `PLE_TASKS_ROOT/<任务 ID>/instruction.md` 及该题的 `environment` 目录是否存在，前端进程能否读取 |
+| 首次打开首页时终端提示 `next/font` 下载失败 | 前端首次编译会获取 Geist 字体，检查启动 `pnpm dev` 的环境能否访问 Google Fonts |
+| 连接 RSI 后端失败 | 从启动前端的环境访问 `/v2/api-docs`，核对 `.env.local` 的地址、端口和 IDEA 启动日志 |
+| HTTP 700，后端提示流程未找到 | 在 IDEA 中重新构建并重启提交版 `rsi-flow-spring-boot`，确认前端没有连到旧实例 |
+| 本次评分未配置 | 交付物和回读结果仍可查看，可按[案例验收记录](#查看案例验收记录)对照 CSV 人工查验 |
+
+## 可选的自动评分
+
+按后端仓 README 在 Ubuntu 或 WSL 安装固定版本的评分工具和 Docker。要从页面自动评分，使用能访问 Docker 和评分工具的 Ubuntu 或 WSL 终端启动前端，并在同一终端设置以下变量。
 
 | 变量 | 用途 |
 | --- | --- |
@@ -36,10 +77,15 @@ pnpm dev
 
 ## 查看案例验收记录
 
-点击「查看案例记录」或打开本次运行结果，页面按任务读取本地 CSV，显示对应的 `case1–case10`、验收判据和记录状态。可用 `PLE_CASE_FEEDBACK_CSV` 明确指定 `周任务_10条修复对照.csv`。使用独立前端仓时，请将它指向研究说明仓中 `results/evidence/week02/周任务_10条修复对照.csv`。CSV 记录包含此前的核验结果，页面实时评分以本次提交的整题交付物为准。
+点击「查看案例记录」可查看该题的历史案例和验收判据。从[研究仓下载对照 CSV](https://github.com/WsyZpc/ple-research/blob/main/results/evidence/week02/%E5%91%A8%E4%BB%BB%E5%8A%A1_10%E6%9D%A1%E4%BF%AE%E5%A4%8D%E5%AF%B9%E7%85%A7.csv)，在前端 `.env.local` 添加 `PLE_CASE_FEEDBACK_CSV`，填写文件的本机绝对路径，例如：
+
+```dotenv
+PLE_CASE_FEEDBACK_CSV=C:/ple/ple-research/results/evidence/week02/周任务_10条修复对照.csv
+```
+
+没有配置 Docker 时，可用本次交付物按 CSV 的「任务 ID」和「通过判据」逐条核验，并把本次 PLE 分数记为「未自动评分」。
 
 ## 其他仓库
 
-- [前端应用](https://github.com/WsyZpc/rsi-data-platform)
-- [后端应用](https://github.com/WsyZpc/rsi-data-spring-boot)
-- [研究说明、案例 CSV 和复跑证据](https://github.com/WsyZpc/ple-research)
+- [后端仓库](https://github.com/WsyZpc/rsi-data-spring-boot)
+- [研究报告与案例证据](https://github.com/WsyZpc/ple-research)
